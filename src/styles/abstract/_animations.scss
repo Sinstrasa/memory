@@ -1,0 +1,8 @@
+@mixin big-arrow {
+    animation: bigArrow 200ms ease-in-out forwards;
+}
+
+@keyframes bigArrow {
+    from {content: url(/public/assets/images/arrow_home_small.svg);}
+    to {content: url(/public/assets/images/arrow_home_big.svg);}
+}

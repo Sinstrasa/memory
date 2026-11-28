@@ -1,0 +1,84 @@
+@use './styles/abstract/colors';
+@use './styles/vendor/fonts';
+@use './styles/abstract/mixins';
+@use './styles/abstract/animations';
+
+* {
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    @include mixins.center-content();
+    overflow: hidden;
+    width: 100dvw;
+    height: 100dvh;
+    background-color: colors.$home-color-bg;
+}
+
+main {
+    @include mixins.center-content(column);
+    gap: 85px;
+
+    >img {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+    }
+}
+
+article {
+    @include mixins.center-content(column);
+
+    >section {
+        display: flex;
+        justify-content: start;
+        width: 100%;
+    }
+}
+
+h1 {
+    font-family: 'Red Rose', sans-serif;
+    font-size: 140px;
+    font-weight: 700;
+    color: colors.$home-color-text;
+}
+
+h2 {
+    font-family: 'Almarai', sans-serif;
+    font-size: 48px;
+    font-weight: 400;
+    color: colors.$home-color-text;
+}
+
+button {
+    @include mixins.center-content();
+    gap: 20px;
+    padding: 24px;
+    width: 250px;
+    background-color: colors.$home-color;
+    border: none;
+    transition: transform 200ms ease-in-out;
+
+    >p {
+        font-family: 'Red Rose';
+        font-size: 40px;
+        font-weight: 700;
+    }
+
+    &:hover {
+        transform: scaleX(1.05) scaleY(1.05);
+
+        &>.arrow {
+            @include animations.big-arrow;
+        }
+    }
+}
+
+.play_icon {
+    transition: transform 200ms ease-in-out;
+}
+
+button:hover>.play_icon {
+    transform: scaleX(1.05) scaleY(1.05) rotate(-22.5deg);
+}
