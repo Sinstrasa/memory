@@ -1,0 +1,108 @@
+@use '../abstract/colors';
+@use '../vendor/fonts';
+@use '../abstract/mixins';
+@use '../abstract/animations';
+
+body {
+    flex-direction: column;
+    gap: 62px;
+    background-color: colors.$home-color-text;
+}
+
+header {
+    @include mixins.center-content(column);
+    gap: 0px;
+}
+
+h1 {
+    font-size: 54px;
+    font-family: 'Red Rose', sans-serif;
+    font-weight: 700;
+    color: colors.$home-color-bg;
+}
+
+main {
+    @include mixins.center-content();
+    justify-content: space-between;
+    padding: 0px 170px;
+    width: 100%
+}
+
+.settings {
+    @include mixins.center-content(column);
+    gap: 54px;
+}
+
+section {
+    align-items: start;
+    flex-direction: column;
+    gap: 20px;
+}
+
+h2 {
+    font-size: 24px;
+    font-family: 'Almarai', sans-serif;
+    font-weight: 700;
+    color: colors.$home-color-bg;
+}
+
+p {
+    font-size: 20px;
+    font-family: 'Almarai', sans-serif;
+    font-weight: 400;
+    color: colors.$home-color-bg;
+}
+
+.option_introduction {
+    @include mixins.center-content();
+    justify-content: start;
+    gap: 8px;
+}
+
+.options {
+    list-style: none;
+}
+
+ul {
+    @include mixins.center-content(column);
+    align-items: start;
+    padding-left: 36px
+}
+
+li {
+    @include mixins.center-content();
+    gap: 10px;
+    padding: 10px 0px;
+
+    >input {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+.selected_option {
+    font-weight: 700;
+}
+
+.overview {
+    @include mixins.center-content(column);
+    align-items: end;
+    gap: 45px;
+}
+
+footer {
+    @include mixins.center-content();
+    gap: 16px;
+    padding: 15px 20px;
+    background-color: colors.$setting-color-button;
+}
+
+a {
+    gap: 8px;
+    padding: 15px 20px;
+    width: 125px;
+
+    >p {
+        font-size: 20px;
+    }
+}

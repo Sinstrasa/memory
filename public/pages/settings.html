@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory</title>
+    <link
+      rel="shortcut icon"
+      href="/public/assets/images/board_size.svg"
+      type="image/x-icon"
+    />
+    <script type="module" src="/src/scripts/settings.ts"></script>
+  </head>
+  <body>
+    <main>
+      <article class="settings">
+        <header>
+          <h1>Settings</h1>
+          <img
+            src="/public/assets/images/underline.svg"
+            alt="Underline for Header"
+          />
+        </header>
+        <section>
+          <div class="option_introduction">
+            <img
+              src="/public/assets/images/game_theme.svg"
+              alt="Game Theme Image"
+            />
+            <h2>Game themes</h2>
+          </div>
+          <div>
+            <ul class="options" id="optionTheme"></ul>
+          </div>
+        </section>
+        <section>
+          <div class="option_introduction">
+            <img src="/public/assets/images/player.svg" alt="Player Image" />
+            <h2>Choose Player</h2>
+          </div>
+          <ul class="options" id="optionPlayer"></ul>
+        </section>
+        <section>
+          <div class="option_introduction">
+            <img
+              src="/public/assets/images/board_size.svg"
+              alt="Board Size Image"
+            />
+            <h2>Board size</h2>
+          </div>
+          <ul class="options" id="optionBoard"></ul>
+        </section>
+      </article>
+      <article class="overview">
+        <img id="preview"
+          src="/public/assets/themes/code_vibe_theme/code_vibe_preview.png"
+          alt="Preview For Themes"
+        />
+        <footer>
+          <p id="selectedTheme">Game theme</p>
+          <img src="/public/assets/images/backslash.svg" alt="Separator" />
+          <p id="selectedPlayer">Player</p>
+          <img src="/public/assets/images/backslash.svg" alt="Separator" />
+          <p id="selectedBoard">Board Size</p>
+          <a href="">
+            <img class="play_icon" src="/public/assets/images/play.svg" alt="Play Button">
+            <p>Start</p>
+          </a>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

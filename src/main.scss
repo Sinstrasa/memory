@@ -51,12 +51,14 @@ h2 {
     color: colors.$home-color-text;
 }
 
-button {
+a {
     @include mixins.center-content();
     gap: 20px;
     padding: 24px;
     width: 250px;
+    color: colors.$home-color-bg;
     background-color: colors.$home-color;
+    text-decoration: none;
     border: none;
     transition: transform 200ms ease-in-out;
 
@@ -79,6 +81,6 @@ button {
     transition: transform 200ms ease-in-out;
 }
 
-button:hover>.play_icon {
+a:hover>.play_icon {
     transform: scaleX(1.05) scaleY(1.05) rotate(-22.5deg);
 }
