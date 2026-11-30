@@ -1,4 +1,4 @@
-export function optionTemplate(id:string, index:number, option:string) {
+export function optionTemplate(id: string, index: number, option: string) {
     return `<li id="${id + index.toString()}">
         <input type="radio" name="${id}" id="${option}" />
         <p>${option}</p>
