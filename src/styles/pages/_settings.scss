@@ -23,8 +23,7 @@ h1 {
 
 main {
     @include mixins.center-content();
-    justify-content: space-between;
-    padding: 0px 170px;
+    gap: 360px;
     width: 100%
 }
 
@@ -92,7 +91,7 @@ li {
 
 footer {
     @include mixins.center-content();
-    gap: 8px;
+    gap: 16px;
     padding: 15px 20px;
     background-color: colors.$setting-color-button;
 }

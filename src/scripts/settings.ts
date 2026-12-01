@@ -2,6 +2,9 @@ import '../main.scss';
 import '../styles/pages/_settings.scss';
 import { optionTemplate } from './template';
 import { selectedOptionTemplate } from './template';
+import { settingsTheme } from './interfaces';
+import { settingsPlayer } from './interfaces';
+import { settingsBoard } from './interfaces';
 
 let chosenTheme: number = 1;
 let chosenPlayer: number | null = null;
@@ -9,65 +12,80 @@ let chosenBoard: number | null = null;
 
 initialise();
 
+/**
+ * loads all relevant functions at the start
+ */
 function initialise() {
     loadTemplate();
     selectTheme();
     selectPlayer();
     selectBoard();
-    checkSelectedOption('gameThemes', 1);
+    checkSelectedOption('gameThemes', chosenTheme, settingsTheme[chosenTheme - 1].name);
 }
 
+/**
+ * runs functions to load the options dynamically
+ */
 function loadTemplate() {
     loadThemeTemplate();
     loadPlayerTemplate();
     loadBoardTemplate();
 }
 
+/**
+ * loads the options for themes, player and board size
+ */
 function loadThemeTemplate() {
     let optionRef = document.getElementById('optionTheme') as HTMLElement;
     optionRef.innerHTML = '';
-    optionRef.innerHTML += optionTemplate('gameThemes', 1, 'Code vibe theme');
-    optionRef.innerHTML += optionTemplate('gameThemes', 2, 'Gaming theme');
-    optionRef.innerHTML += optionTemplate('gameThemes', 3, 'DA Projects theme');
-    optionRef.innerHTML += optionTemplate('gameThemes', 4, 'Foods theme');
+    for (let subindex = 0; subindex < settingsTheme.length; subindex++) {
+        optionRef.innerHTML += optionTemplate(settingsTheme[subindex].category, settingsTheme[subindex].index, settingsTheme[subindex].name);
+    }
 }
 
 function loadPlayerTemplate() {
     let optionRef = document.getElementById('optionPlayer') as HTMLElement;
     optionRef.innerHTML = '';
-    optionRef.innerHTML += optionTemplate('playerColor', 1, 'Blue');
-    optionRef.innerHTML += optionTemplate('playerColor', 2, 'Orange');
+    for (let subindex = 0; subindex < settingsPlayer.length; subindex++) {
+        optionRef.innerHTML += optionTemplate(settingsPlayer[subindex].category, settingsPlayer[subindex].index, settingsPlayer[subindex].name)
+    }
 }
 
 function loadBoardTemplate() {
     let optionRef = document.getElementById('optionBoard') as HTMLElement;
     optionRef.innerHTML = '';
-    optionRef.innerHTML += optionTemplate('boardSize', 1, '16 cards');
-    optionRef.innerHTML += optionTemplate('boardSize', 2, '24 cards');
-    optionRef.innerHTML += optionTemplate('boardSize', 3, '36 cards');
+    for (let subindex = 0; subindex < settingsBoard.length; subindex++) {
+        optionRef.innerHTML += optionTemplate(settingsBoard[subindex].category, settingsBoard[subindex].index, settingsBoard[subindex].name)
+    }
 }
 
+/**
+ * adds event listener for the input
+ */
 function selectTheme() {
-    for (let index: number = 1; index <= 4; index++) {
-        const optionRef = document.getElementById('gameThemes' + index) as HTMLElement;
-        optionRef.addEventListener("click", () => selectOption('theme', index));
+    for (let subindex: number = 1; subindex <= settingsTheme.length; subindex++) {
+        const optionRef = document.getElementById('gameThemes' + subindex) as HTMLElement;
+        optionRef.addEventListener("click", () => selectOption('theme', settingsTheme[subindex-1].index));
     }
 }
 
 function selectPlayer() {
-    for (let index: number = 1; index <= 2; index++) {
-        const optionRef = document.getElementById('playerColor' + index) as HTMLElement;
-        optionRef.addEventListener("click", () => selectOption('player', index));
+    for (let subindex: number = 1; subindex <= settingsPlayer.length; subindex++) {
+        const optionRef = document.getElementById('playerColor' + subindex) as HTMLElement;
+        optionRef.addEventListener("click", () => selectOption('player', settingsPlayer[subindex-1].index));
     }
 }
 
 function selectBoard() {
-    for (let index: number = 1; index <= 3; index++) {
-        const optionRef = document.getElementById('boardSize' + index) as HTMLElement;
-        optionRef.addEventListener("click", () => selectOption('board', index));
+    for (let subindex: number = 1; subindex <= settingsBoard.length; subindex++) {
+        const optionRef = document.getElementById('boardSize' + subindex) as HTMLElement;
+        optionRef.addEventListener("click", () => selectOption('board', settingsBoard[subindex-1].index));
     }
 }
 
+/**
+ * checks which input has been activated for which category
+ */
 function selectOption(category: string, option: number) {
     switch (category) {
         case 'board':
@@ -82,85 +100,71 @@ function selectOption(category: string, option: number) {
     }
 }
 
+/**
+ * changes the option and reloads the template to add the selecting arrow
+ */
 function selectBoardSize(option: number) {
     chosenBoard = option;
     loadBoardTemplate();
     selectBoard();
-    setArrowToOption('boardSize', chosenBoard);
+    checkSelectedOption('boardSize', chosenBoard, settingsBoard[option - 1].name);
     changeHtmlBoard(option);
 }
 
+/**
+ * changes the text in the footer
+ */
 function changeHtmlBoard(option: number) {
     const optionRef = document.getElementById('selectedBoard');
-    switch (option) {
-        case 3:
-            if (optionRef) optionRef.innerHTML = `Boards-36 Cards`;
-            break;
-        case 2:
-            if (optionRef) optionRef.innerHTML = `Boards-24 Cards`;
-            break;
-        default:
-            if (optionRef) optionRef.innerHTML = `Boards-16 Cards`;
-            break;
-    }
+    if (optionRef) optionRef.innerHTML = 'Boards-' + settingsBoard[option - 1].name;
 }
 
+/**
+ * changes the option and reloads the template to add the selecting arrow
+ */
 function selectPlayerColor(option: number) {
     chosenPlayer = option;
     loadPlayerTemplate();
     selectPlayer();
-    setArrowToOption('playerColor', chosenPlayer);
+    checkSelectedOption('playerColor', chosenPlayer, settingsPlayer[option - 1].name);
     changeHtmlPlayer(option);
 }
 
+/**
+ * changes the text in the footer
+ */
 function changeHtmlPlayer(option: number) {
     const optionRef = document.getElementById('selectedPlayer');
-    switch (option) {
-        case 2:
-            if (optionRef) optionRef.innerHTML = `Orange Player`;
-            break;
-        default:
-            if (optionRef) optionRef.innerHTML = `Blue Player`;
-            break;
-    }
+    if (optionRef) optionRef.innerHTML = settingsPlayer[option - 1].name + ` Player`;
 }
 
+/**
+ * changes the option and reloads the template to add the selecting arrow
+ */
 function selectGameTheme(option: number) {
     chosenTheme = option;
     loadThemeTemplate();
     selectTheme();
-    setArrowToOption('gameThemes', chosenTheme);
+    checkSelectedOption('gameThemes', chosenTheme, settingsTheme[option - 1].name);
     changeHtmlTheme(option);
 }
 
+/**
+ * changes the text in the footer and the image for the preview
+ */
 function changeHtmlTheme(option: number) {
     const previewRef = document.getElementById('preview') as HTMLImageElement;
     const optionRef = document.getElementById('selectedTheme') as HTMLElement;
-    switch (option) {
-        case 4:
-            if (optionRef) optionRef.innerHTML = `Foods Theme`;
-            if (previewRef) previewRef.src = '/public/assets/themes/food_theme/food_preview.png';
-            break;
-        case 3:
-            if (optionRef) optionRef.innerHTML = `DA Projects Theme`;
-            if (previewRef) previewRef.src = '/public/assets/themes/da_project_theme/da_project_preview.png';
-            break;
-        case 2:
-            if (optionRef) optionRef.innerHTML = `Gaming Theme`;
-            if (previewRef) previewRef.src = '/public/assets/themes/game_theme/gaming_preview.png';
-            break;
-        default:
-            if (optionRef) optionRef.innerHTML = `Code Vibes Theme`;
-            if (previewRef) previewRef.src = '/public/assets/themes/code_vibe_theme/code_vibe_preview.png';
-            break;
-    }
+    if (optionRef) optionRef.innerHTML = settingsTheme[option - 1].name;
+    if (previewRef) previewRef.src = settingsTheme[option - 1].preview;
 }
 
-function setArrowToOption(id: string, index: number) {
-    checkSelectedOption(id, index);
-}
-
-function checkSelectedOption(id: string, index: number) {
+/**
+ * adds an arrow to the selected option
+ */
+function checkSelectedOption(id: string, index: number, input: string) {
     let optionRef = document.getElementById(id + index.toString()) as HTMLElement;
     optionRef.innerHTML += selectedOptionTemplate();
+    let inputRef = document.getElementById(input) as HTMLInputElement;
+    inputRef.checked = true;
 }
