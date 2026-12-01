@@ -1,14 +1,8 @@
 import '../main.scss';
 import '../styles/pages/_settings.scss';
-import { optionTemplate } from './template';
-import { selectedOptionTemplate } from './template';
-import { settingsTheme } from './interfaces';
-import { settingsPlayer } from './interfaces';
-import { settingsBoard } from './interfaces';
-
-let chosenTheme: number = 1;
-let chosenPlayer: number | null = null;
-let chosenBoard: number | null = null;
+import { optionTemplate, selectedOptionTemplate } from './template';
+import { settingsTheme, settingsPlayer, settingsBoard } from './interfaces';
+import { chosenTheme, chosenPlayer, chosenBoard, setChosenVariable } from '../main';
 
 initialise();
 
@@ -65,38 +59,21 @@ function loadBoardTemplate() {
 function selectTheme() {
     for (let subindex: number = 1; subindex <= settingsTheme.length; subindex++) {
         const optionRef = document.getElementById('gameThemes' + subindex) as HTMLElement;
-        optionRef.addEventListener("click", () => selectOption('theme', settingsTheme[subindex-1].index));
+        optionRef.addEventListener("click", () => selectGameTheme(settingsTheme[subindex-1].index));
     }
 }
 
 function selectPlayer() {
     for (let subindex: number = 1; subindex <= settingsPlayer.length; subindex++) {
         const optionRef = document.getElementById('playerColor' + subindex) as HTMLElement;
-        optionRef.addEventListener("click", () => selectOption('player', settingsPlayer[subindex-1].index));
+        optionRef.addEventListener("click", () => selectPlayerColor(settingsPlayer[subindex-1].index));
     }
 }
 
 function selectBoard() {
     for (let subindex: number = 1; subindex <= settingsBoard.length; subindex++) {
         const optionRef = document.getElementById('boardSize' + subindex) as HTMLElement;
-        optionRef.addEventListener("click", () => selectOption('board', settingsBoard[subindex-1].index));
-    }
-}
-
-/**
- * checks which input has been activated for which category
- */
-function selectOption(category: string, option: number) {
-    switch (category) {
-        case 'board':
-            selectBoardSize(option);
-            break;
-        case 'player':
-            selectPlayerColor(option);
-            break;
-        default:
-            selectGameTheme(option);
-            break;
+        optionRef.addEventListener("click", () => selectBoardSize(settingsBoard[subindex-1].index));
     }
 }
 
@@ -104,10 +81,10 @@ function selectOption(category: string, option: number) {
  * changes the option and reloads the template to add the selecting arrow
  */
 function selectBoardSize(option: number) {
-    chosenBoard = option;
+    if (chosenBoard) setChosenVariable(chosenBoard, option);
     loadBoardTemplate();
     selectBoard();
-    checkSelectedOption('boardSize', chosenBoard, settingsBoard[option - 1].name);
+    checkSelectedOption('boardSize', option, settingsBoard[option - 1].name);
     changeHtmlBoard(option);
 }
 
@@ -123,10 +100,10 @@ function changeHtmlBoard(option: number) {
  * changes the option and reloads the template to add the selecting arrow
  */
 function selectPlayerColor(option: number) {
-    chosenPlayer = option;
+    if (chosenPlayer) setChosenVariable(chosenPlayer, option);
     loadPlayerTemplate();
     selectPlayer();
-    checkSelectedOption('playerColor', chosenPlayer, settingsPlayer[option - 1].name);
+    checkSelectedOption('playerColor', option, settingsPlayer[option - 1].name);
     changeHtmlPlayer(option);
 }
 
@@ -142,10 +119,10 @@ function changeHtmlPlayer(option: number) {
  * changes the option and reloads the template to add the selecting arrow
  */
 function selectGameTheme(option: number) {
-    chosenTheme = option;
+    if (chosenTheme) setChosenVariable(chosenTheme, option);
     loadThemeTemplate();
     selectTheme();
-    checkSelectedOption('gameThemes', chosenTheme, settingsTheme[option - 1].name);
+    checkSelectedOption('gameThemes', option, settingsTheme[option - 1].name);
     changeHtmlTheme(option);
 }
 
