@@ -2,7 +2,7 @@ import '../main.scss';
 import '../styles/pages/_settings.scss';
 import { optionTemplate, selectedOptionTemplate } from './template';
 import { settingsTheme, settingsPlayer, settingsBoard } from './interfaces';
-import { chosenTheme, chosenPlayer, chosenBoard, setChosenVariable } from '../main';
+import { saveToLocalStorage } from '../main';
 
 initialise();
 
@@ -14,7 +14,7 @@ function initialise() {
     selectTheme();
     selectPlayer();
     selectBoard();
-    checkSelectedOption('gameThemes', chosenTheme, settingsTheme[chosenTheme - 1].name);
+    checkSelectedOption('gameThemes', 1, settingsTheme[0].name);
 }
 
 /**
@@ -59,21 +59,21 @@ function loadBoardTemplate() {
 function selectTheme() {
     for (let subindex: number = 1; subindex <= settingsTheme.length; subindex++) {
         const optionRef = document.getElementById('gameThemes' + subindex) as HTMLElement;
-        optionRef.addEventListener("click", () => selectGameTheme(settingsTheme[subindex-1].index));
+        optionRef.addEventListener("click", () => selectGameTheme(settingsTheme[subindex - 1].index));
     }
 }
 
 function selectPlayer() {
     for (let subindex: number = 1; subindex <= settingsPlayer.length; subindex++) {
         const optionRef = document.getElementById('playerColor' + subindex) as HTMLElement;
-        optionRef.addEventListener("click", () => selectPlayerColor(settingsPlayer[subindex-1].index));
+        optionRef.addEventListener("click", () => selectPlayerColor(settingsPlayer[subindex - 1].index));
     }
 }
 
 function selectBoard() {
     for (let subindex: number = 1; subindex <= settingsBoard.length; subindex++) {
         const optionRef = document.getElementById('boardSize' + subindex) as HTMLElement;
-        optionRef.addEventListener("click", () => selectBoardSize(settingsBoard[subindex-1].index));
+        optionRef.addEventListener("click", () => selectBoardSize(settingsBoard[subindex - 1].index));
     }
 }
 
@@ -81,7 +81,7 @@ function selectBoard() {
  * changes the option and reloads the template to add the selecting arrow
  */
 function selectBoardSize(option: number) {
-    if (chosenBoard) setChosenVariable(chosenBoard, option);
+    saveToLocalStorage(3, option);
     loadBoardTemplate();
     selectBoard();
     checkSelectedOption('boardSize', option, settingsBoard[option - 1].name);
@@ -100,7 +100,7 @@ function changeHtmlBoard(option: number) {
  * changes the option and reloads the template to add the selecting arrow
  */
 function selectPlayerColor(option: number) {
-    if (chosenPlayer) setChosenVariable(chosenPlayer, option);
+    saveToLocalStorage(2, option);
     loadPlayerTemplate();
     selectPlayer();
     checkSelectedOption('playerColor', option, settingsPlayer[option - 1].name);
@@ -119,7 +119,7 @@ function changeHtmlPlayer(option: number) {
  * changes the option and reloads the template to add the selecting arrow
  */
 function selectGameTheme(option: number) {
-    if (chosenTheme) setChosenVariable(chosenTheme, option);
+    saveToLocalStorage(1, option);
     loadThemeTemplate();
     selectTheme();
     checkSelectedOption('gameThemes', option, settingsTheme[option - 1].name);

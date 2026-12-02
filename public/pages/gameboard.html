@@ -12,42 +12,7 @@
     <script type="module" src="/src/scripts/gameboard.ts"></script>
   </head>
   <body>
-    <header>
-      <section class="player">
-        <div class="player__blue" id="bluePlayer">
-          <img
-            src="/assets/themes/code_vibe_theme/arrow_blue.svg"
-            alt="Blue Player"
-          />
-          <p class="player__blue--text">Blue</p>
-          <p class="player__blue--text">0</p>
-        </div>
-        <div class="player__orange" id="orangePlayer">
-          <img
-            src="/assets/themes/code_vibe_theme/arrow_orange.svg"
-            alt="Orange Player"
-          />
-          <p class="player__orange--text">Orange</p>
-          <p class="player__orange--text">6</p>
-        </div>
-      </section>
-      <section class="active_player">
-        <p>Current Player:</p>
-        <img
-          src="/assets/themes/code_vibe_theme/arrow_blue.svg"
-          alt="Blue Player"
-        />
-      </section>
-      <section>
-        <button class="exit_button">
-          <img
-            src="/assets/themes/all_themes/exit.svg"
-            alt="Exit Icon"
-          />
-          <p>Exit game</p>
-        </button>
-      </section>
-    </header>
+    <header id="header"></header>
     <main id="board"></main>
   </body>
 </html>

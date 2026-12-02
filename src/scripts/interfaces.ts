@@ -1,3 +1,5 @@
+import '../styles/abstract/_colors.scss';
+
 export interface Option {
     category: string;
     name: string;
@@ -10,25 +12,25 @@ export let settingsTheme = [
         category: 'gameThemes',
         name: 'Code vibe theme',
         index: 1,
-        preview: '/public/assets/themes/code_vibe_theme/code_vibe_preview.png'
+        preview: '/assets/themes/code_vibe_theme/code_vibe_preview.png'
     },
     {
         category: 'gameThemes',
         name: 'Gaming theme',
         index: 2,
-        preview: '/public/assets/themes/game_theme/gaming_preview.png'
+        preview: '/assets/themes/game_theme/gaming_preview.png'
     },
     {
         category: 'gameThemes',
         name: 'DA Projects theme',
         index: 3,
-        preview: '/public/assets/themes/da_project_theme/da_project_preview.png'
+        preview: '/assets/themes/da_project_theme/da_project_preview.png'
     },
     {
         category: 'gameThemes',
         name: 'Foods theme',
         index: 4,
-        preview: '/public/assets/themes/food_theme/food_preview.png'
+        preview: '/assets/themes/food_theme/food_preview.png'
     },
 ];
 
@@ -67,15 +69,19 @@ export interface Cards {
     cardCover: string;
     cardBg: string;
     pictures: string[];
+    // width: string;
+    // height: string;
 }
 
 export interface Theme extends Cards {
     playerBlue: string;
     playerOrange: string;
+    // currentPlayer: string;
     bgColor: string;
     textColor: string;
     fontFamily: string;
     headerColor?: string;
+    // scoreRadius?: string 
     buttonColor: string;
     buttonBorderColor?: string;
     exitImage: string;
@@ -84,14 +90,14 @@ export interface Theme extends Cards {
 export let cvTheme: Theme = {
     playerBlue: '/assets/themes/code_vibe_theme/arrow_blue.svg',
     playerOrange: '/assets/themes/code_vibe_theme/arrow_orange.svg',
-    bgColor: '$home-color-bg',
-    textColor: '$home-color-text',
+    bgColor: 'var(--home-color-bg)',
+    textColor: 'var(--home-color-text)',
     fontFamily: 'Red Rose',
-    buttonColor: '$cv-color-button-bg',
-    buttonBorderColor: '$cv-color-border',
+    buttonColor: 'var(--cv-color-button-bg)',
+    buttonBorderColor: 'var(--cv-color-border)',
     exitImage: '/assets/themes/all_themes/exit.svg',
     cardCover: '/assets/themes/code_vibe_theme/card_cover.png',
-    cardBg: '$cv-color-card-bg',
+    cardBg: 'var(--cv-color-card-bg)',
     pictures: [
         '/assets/themes/code_vibe_theme/card_pic_1.svg',
         '/assets/themes/code_vibe_theme/card_pic_2.svg',
@@ -117,15 +123,15 @@ export let cvTheme: Theme = {
 export let gaTheme: Theme = {
     playerBlue: '/assets/themes/all_themes/player_blue.svg',
     playerOrange: '/assets/themes/all_themes/player_orange.svg',
-    bgColor: '$ga-color-bg',
-    textColor: '$home-color-text',
+    bgColor: "var(--ga-color-bg)",
+    textColor: 'var(--home-color-text)',
     fontFamily: 'Orbitron',
-    headerColor: '$ga-color-header',
-    buttonColor: '$ga-color-button',
-    buttonBorderColor: '$ga-color-border',
+    headerColor: 'var(--ga-color-header)',
+    buttonColor: 'var(--ga-color-button)',
+    buttonBorderColor: 'var(--ga-color-border)',
     exitImage: '/assets/themes/all_themes/exit.svg',
     cardCover: '/assets/themes/game_theme/card_cover.png',
-    cardBg: '$ga-color-card-bg',
+    cardBg: 'var(--ga-color-card-bg)',
     pictures: [
         '/assets/themes/game_theme/card_pic_1.svg',
         '/assets/themes/game_theme/card_pic_2.svg',
@@ -151,14 +157,14 @@ export let gaTheme: Theme = {
 export let dpTheme: Theme = {
     playerBlue: '/assets/themes/all_themes/player_blue.svg',
     playerOrange: '/assets/themes/all_themes/player_orange.svg',
-    bgColor: '$dp-color-bg',
-    textColor: '$dp-color-text',
+    bgColor: 'var(--dp-color-bg)',
+    textColor: 'var(--dp-color-text)',
     fontFamily: 'Figtree',
-    headerColor: '$dp-color-header',
-    buttonColor: '$dp-color-bg',
+    headerColor: 'var(--dp-color-header)',
+    buttonColor: 'var(--dp-color-bg)',
     exitImage: '/assets/themes/da_project_theme/exit.svg',
     cardCover: '/assets/themes/da_project_theme/card_cover.png',
-    cardBg: '$dp-color-card-bg',
+    cardBg: 'var(--dp-color-card-bg)',
     pictures: [
         '/assets/themes/da_project_theme/card_pic_1.svg',
         '/assets/themes/da_project_theme/card_pic_2.svg',
@@ -184,15 +190,15 @@ export let dpTheme: Theme = {
 export let foTheme: Theme = {
     playerBlue: '/assets/themes/all_themes/player_blue.svg',
     playerOrange: '/assets/themes/all_themes/player_orange.svg',
-    bgColor: '$fo-color-gb',
-    textColor: '$fo-color-text',
+    bgColor: 'var(--fo-color-bg)',
+    textColor: 'var(--fo-color-text)',
     fontFamily: 'Klee One',
-    headerColor: '$fo-color-header',
-    buttonColor: '$fo-color-button',
-    buttonBorderColor: '$fo-color-border',
+    headerColor: 'var(--fo-color-header)',
+    buttonColor: 'var(--fo-color-button)',
+    buttonBorderColor: 'var(--fo-color-border)',
     exitImage: '/assets/themes/food_theme/exit.svg',
     cardCover: '/assets/themes/food_theme/card_cover.png',
-    cardBg: '$fo-color-card-bg',
+    cardBg: 'var(--fo-color-card-bg)',
     pictures: [
         '/assets/themes/food_theme/card_pic_1.svg',
         '/assets/themes/food_theme/card_pic_2.svg',
