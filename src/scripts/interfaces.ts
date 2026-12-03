@@ -74,14 +74,35 @@ export interface Cards {
     height: string;
 }
 
-export interface Theme extends Cards {
+export interface Dialog {
+    dialogRadius: string;
+    dialogText: string;
+    buttonsPadding: string;
+    buttonsSize: string;
+    buttonBorder: string;
+    backText: string;
+    backTextColor: string;
+    backColor: string;
+    backHoverTextColor?: string;
+    backHoverColor: string;
+    exitText: string;
+    exitTextColor: string;
+    exitColor: string;
+    exitHoverTextColor?: string;
+    exitHoverColor: string;
+}
+
+export interface Theme extends Cards, Dialog {
     playerBlue: string;
     playerOrange: string;
     bgColor: string;
     textColor: string;
     fontFamily: string;
     headerColor?: string;
-    scoreRadius?: string;
+    fontWeight: string;
+    scoreFont?: string;
+    scoreRadius: string;
+    scoreBoardBg: string;
     buttonColor: string;
     buttonBorderColor?: string;
     exitImage: string;
@@ -95,7 +116,9 @@ export let cvTheme: Theme = {
     bgColor: 'var(--home-color-bg)',
     textColor: 'var(--home-color-text)',
     fontFamily: 'Red Rose',
+    fontWeight: '400',
     scoreRadius: '0px',
+    scoreBoardBg: 'var(--cv-color-button-bg)',
     buttonColor: 'var(--cv-color-button-bg)',
     buttonBorderColor: 'var(--cv-color-border)',
     exitImage: '/assets/themes/all_themes/exit.svg',
@@ -121,6 +144,20 @@ export let cvTheme: Theme = {
         '/assets/themes/code_vibe_theme/card_pic_17.svg',
         '/assets/themes/code_vibe_theme/card_pic_18.svg',
     ],
+    dialogRadius: '0',
+    dialogText: 'var(--home-color-bg)',
+    buttonsPadding: '16px 24px',
+    buttonsSize: '20px',
+    buttonBorder: '5px solid var(--cv-color-border-dark)',
+    backText: 'Back to game',
+    backTextColor: 'var(--home-color-text)',
+    backColor: 'var(--cv-color-button)',
+    backHoverColor: 'var(--cv-color-button-hover)',
+    exitText: 'Exit game',
+    exitTextColor: 'var(--cv-color-border)',
+    exitColor: 'var(--cv-color-button-bg)',
+    exitHoverTextColor: 'var(--home-color-text)',
+    exitHoverColor: 'var(--cv-color-button-hover)',
 };
 
 export let gaTheme: Theme = {
@@ -131,6 +168,9 @@ export let gaTheme: Theme = {
     bgColor: "var(--ga-color-bg)",
     textColor: 'var(--home-color-text)',
     fontFamily: 'Orbitron',
+    fontWeight: '700',
+    scoreRadius: '10px',
+    scoreBoardBg: 'var(--home-color-text)',
     headerColor: 'var(--ga-color-header)',
     buttonColor: 'var(--ga-color-button)',
     buttonBorderColor: 'var(--ga-color-border)',
@@ -158,6 +198,22 @@ export let gaTheme: Theme = {
         '/assets/themes/game_theme/card_pic_17.svg',
         '/assets/themes/game_theme/card_pic_18.svg',
     ],
+
+    dialogRadius: '20',
+    dialogText: 'var(--ga-color-bg)',
+    buttonsPadding: '12px 20px',
+    buttonsSize: '16px',
+    buttonBorder: '5px solid var(--ga-color-border)',
+    backText: 'No, back to game',
+    backTextColor: 'var(--home-color-text)',
+    backColor: 'var(--ga-color-button-back)',
+    backHoverTextColor: 'var(--ga-color-button-back)',
+    backHoverColor: 'var(--home-color-text)',
+    exitText: 'Yes, quit game',
+    exitTextColor: 'var(--ga-color-button-back)',
+    exitColor: 'var(--ga-color-button)',
+    exitHoverTextColor: 'var(--home-color-text)',
+    exitHoverColor: 'var(--ga-color-button-back)',
 };
 
 export let dpTheme: Theme = {
@@ -168,6 +224,9 @@ export let dpTheme: Theme = {
     bgColor: 'var(--dp-color-bg)',
     textColor: 'var(--dp-color-text)',
     fontFamily: 'Figtree',
+    fontWeight: '700',
+    scoreRadius: '10px',
+    scoreBoardBg: 'var(--home-color-text)',
     headerColor: 'var(--dp-color-header)',
     buttonColor: 'var(--dp-color-bg)',
     exitImage: '/assets/themes/da_project_theme/exit.svg',
@@ -194,6 +253,20 @@ export let dpTheme: Theme = {
         '/assets/themes/da_project_theme/card_pic_17.svg',
         '/assets/themes/da_project_theme/card_pic_18.svg',
     ],
+    dialogRadius: '20',
+    dialogText: 'var(--ga-color-bg)',
+    buttonsPadding: '12px 20px',
+    buttonsSize: '16px',
+    buttonBorder: 'none',
+    backText: 'Back to game',
+    backTextColor: 'var(--dp-color-text)',
+    backColor: 'var(--dp-color-bg)',
+    backHoverTextColor: 'var(--home-color-text)',
+    backHoverColor: 'var(--dp-color-text)',
+    exitText: 'Exit game',
+    exitTextColor: 'var(--home-color-text)',
+    exitColor: 'var(--dp-color-button-exit)',
+    exitHoverColor: 'var(--dp-color-button-exit-dark)',
 };
 
 export let foTheme: Theme = {
@@ -201,11 +274,15 @@ export let foTheme: Theme = {
     height: '122px',
     playerBlue: '/assets/themes/all_themes/player_blue.svg',
     playerOrange: '/assets/themes/all_themes/player_orange.svg',
-    bgColor: 'var(--fo-color-bg)',
+    bgColor: 'var(--home-color-text)',
     textColor: 'var(--fo-color-text)',
     fontFamily: 'Klee One',
+    scoreFont: 'Delius Unicase',
+    fontWeight: '600',
+    scoreRadius: '10px',
+    scoreBoardBg: 'var(--home-color-text)',
     headerColor: 'var(--fo-color-header)',
-    buttonColor: 'var(--fo-color-button)',
+    buttonColor: 'var(--home-color-text)',
     buttonBorderColor: 'var(--fo-color-border)',
     exitImage: '/assets/themes/food_theme/exit.svg',
     cardCover: '/assets/themes/food_theme/card_cover.png',
@@ -230,4 +307,18 @@ export let foTheme: Theme = {
         '/assets/themes/food_theme/card_pic_17.svg',
         '/assets/themes/food_theme/card_pic_18.svg',
     ],
+    dialogRadius: '20',
+    dialogText: 'var(--fo-color-text)',
+    buttonsPadding: '12px 20px',
+    buttonsSize: '16px',
+    buttonBorder: '5px solid var(--fo-color-border)',
+    backText: 'No, back to game',
+    backTextColor: 'var(--home-color-text)',
+    backColor: 'var(--fo-color-button)',
+    backHoverColor: 'var(--fo-color-border)',
+    exitText: 'Exit game',
+    exitTextColor: 'var(--fo-color-border)',
+    exitColor:'var(--home-color-text)' ,
+    exitHoverTextColor: 'var(--home-color-text)',
+    exitHoverColor: 'var(--fo-color-border)',
 };

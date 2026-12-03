@@ -14,14 +14,15 @@ function initialise() {
     style = chosenStyle();
     changeThemeBoard();
     initialiseBoard();
+    dialogEventListener();
 }
 
 function initialiseBoard() {
     let boardRef = document.getElementById('board') as HTMLElement;
+    let amount: number = chosenCards();
     let index: number = 1;
     boardRef.innerHTML = '';
     changeSizeOfBoard();
-    let amount: number = chosenCards();
     for (let subindex: number = 1; subindex <= amount; subindex++) {
         boardRef.innerHTML += cardTemplate(style.cardCover, style.pictures[index - 1], subindex, index);
         if (subindex % 2 == 0) index++;
@@ -78,19 +79,60 @@ function chosenCards() {
 }
 
 function changeThemeBoard() {
+    switch (chosenTheme) {
+        case 1:
+            changeThemeCv();
+            break;
+        case 2:
+            changeThemeGa();
+            break;
+        case 3:
+            changeThemeDp();
+            break;
+        default:
+            changeThemeFo();
+            break;
+    }
+}
+
+function changeThemeCv() {
+    if (chosenPlayer == 1) changeHeader(style.playerBlue, 'Blue', 'Orange');
+    else changeHeader(style.playerOrange, 'Blue', 'Orange');
     changeStyleBoard();
-    changeHeader('/assets/themes/all_themes/player_white.svg');
     changeStyleScore();
     changeStylePlayer();
     changeStyleExit();
+    changeStyleDialog();
 }
 
-function changeStyleBoard() {
-    let bodyRef = document.querySelector<HTMLElement>('body');
-    if (bodyRef) bodyRef.style.backgroundColor = style.bgColor;
+function changeThemeGa() {
+    changeHeader();
+    changeStyleBoard();
+    changeStyleScore();
+    changeStylePlayer();
+    changeStyleExit();
+    changeStyleDialog();
 }
 
-function changeHeader(player: string = '', nameBlue: string = '', nameOrange: string = '') {
+function changeThemeDp() {
+    changeHeader();
+    changeStyleBoard();
+    changeStyleScore();
+    changeStylePlayer();
+    changeStyleExit();
+    changeStyleDialog();
+}
+
+function changeThemeFo() {
+    changeHeader();
+    changeStyleBoard();
+    changeStyleScore(style.scoreFont);
+    changeStylePlayer();
+    changeStyleExit(style.scoreFont, style.buttonBorderColor);
+    changeStyleDialog(style.scoreFont, '600');
+}
+
+function changeHeader(player: string = '/assets/themes/all_themes/player_white.svg', nameBlue: string = '', nameOrange: string = '') {
     let headerRef = document.getElementById('header') as HTMLElement | HTMLStyleElement;
     headerRef.innerHTML = '';
     headerRef.innerHTML += playerScoreTemplate(style.playerBlue, style.playerOrange, nameBlue, nameOrange);
@@ -106,26 +148,116 @@ function changeHeader(player: string = '', nameBlue: string = '', nameOrange: st
     });
 }
 
-function changeStyleScore(background: string = "var(--home-color-text)", border: string = '10px') {
+function changeStyleBoard() {
+    let bodyRef = document.querySelector<HTMLElement>('body');
+    if (bodyRef) bodyRef.style.backgroundColor = style.bgColor;
+}
+
+function changeStyleScore(font: string = style.fontFamily) {
     let scoreRef = document.getElementById('scoreBoard') as HTMLStyleElement;
-    scoreRef.style.backgroundColor = background;
-    scoreRef.style.borderRadius = border;
+    let blueRef = document.getElementById('scoreBlue') as HTMLStyleElement;
+    let orangeRef = document.getElementById('scoreOrange') as HTMLStyleElement;
+    scoreRef.style.backgroundColor = style.scoreBoardBg;
+    scoreRef.style.borderRadius = style.scoreRadius;
+    blueRef.style.fontFamily = font;
+    orangeRef.style.fontFamily = font;
 }
 
 function changeStylePlayer() {
     let playerRef = document.getElementById('currentPlayer') as HTMLStyleElement;
+    let textRef = document.getElementById('headerMiddle') as HTMLStyleElement;
     playerRef.style.borderRadius = '3px';
     playerRef.style.padding = '4px 8px';
-    if (chosenPlayer == 1) playerRef.style.backgroundColor = "var(--player-blue-color)";
-    else playerRef.style.backgroundColor = "var(--player-orange-color)";
+    if (style != cvTheme) {
+        if (chosenPlayer == 1) playerRef.style.backgroundColor = "var(--player-blue-color)";
+        else playerRef.style.backgroundColor = "var(--player-orange-color)";
+    }
+    textRef.style.fontWeight = style.fontWeight;
 }
 
-function changeStyleExit(border: string = '10px') {
-    let exitRef = document.getElementById('exitButton') as HTMLStyleElement;
+function changeStyleExit(font: string = style.fontFamily, color: string = style.textColor) {
+    let exitRef = document.getElementById('exitButton') as HTMLElement | HTMLStyleElement;
+    let exitTextRef = document.getElementById('exitGameText') as HTMLStyleElement;
     if (style.buttonBorderColor) exitRef.style.border = `3px solid ${style.buttonBorderColor}`;
     else exitRef.style.border = 'none';
-    exitRef.style.borderRadius = border;
+    exitRef.style.borderRadius = style.scoreRadius;
     exitRef.style.backgroundColor = style.buttonColor;
+    exitTextRef.style.fontFamily = font;
+    exitTextRef.style.color = color;
+    exitRef.addEventListener("click", () => { openDialog() });
+}
+
+function changeStyleDialog(font: string = style.fontFamily, weight: string = '700') {
+    let dialogRef = document.querySelector<HTMLStyleElement>("dialog");
+    let questionRef = document.getElementById('question');
+    if (dialogRef) dialogRef.style.borderRadius = style.dialogRadius + 'px';
+    if (questionRef) {
+        questionRef.style.fontFamily = style.fontFamily;
+        questionRef.style.color = style.dialogText;
+        questionRef.style.fontWeight = weight;
+    }
+    changeStyleBack(font);
+    changeStyleQuit(font);
+}
+
+function changeStyleBack(font: string = style.fontFamily) {
+    let backRef = document.getElementById('backButton') as HTMLElement | HTMLStyleElement;
+    let backTextRef = document.getElementById('backText') as HTMLElement | HTMLStyleElement;
+    backRef.style.backgroundColor = style.backColor;
+    backRef.style.padding = style.buttonsPadding;
+    backRef.style.border = style.buttonBorder;
+    backRef.style.borderRadius = `${parseFloat(style.dialogRadius) / 2}px`;
+    backTextRef.innerHTML = style.backText;
+    backTextRef.style.fontSize = style.buttonsSize;
+    backTextRef.style.color = style.backTextColor;
+    backTextRef.style.fontFamily = font;
+    backTextRef.style.fontWeight = '700';
+    changeStyleBackListener();
+}
+
+function changeStyleBackListener() {
+    let backRef = document.getElementById('backButton') as HTMLElement | HTMLStyleElement;
+    let backTextRef = document.getElementById('backText') as HTMLElement | HTMLStyleElement;
+    backRef.addEventListener("mouseenter", () => {
+        backRef.style.backgroundColor = style.backHoverColor;
+        if (style.backHoverTextColor) backTextRef.style.color = style.backHoverTextColor;
+    });
+    backRef.addEventListener("mouseleave", () => {
+        backRef.style.backgroundColor = style.backColor;
+        backTextRef.style.color = style.backTextColor;
+    });
+    backRef.addEventListener("click", () => { closeDialog() });
+}
+
+function changeStyleQuit(font: string = style.fontFamily) {
+    let exitRef = document.getElementById('quitButton') as HTMLElement | HTMLStyleElement;
+    let exitTextRef = document.getElementById('quitText') as HTMLElement | HTMLStyleElement;
+    exitRef.style.backgroundColor = style.exitColor;
+    exitRef.style.padding = style.buttonsPadding
+    exitRef.style.border = style.buttonBorder;
+    exitRef.style.borderRadius = `${parseInt(style.dialogRadius) / 2}px`;
+    exitTextRef.innerHTML = style.exitText;
+    exitTextRef.style.fontSize = style.buttonsSize;
+    exitTextRef.style.color = style.exitTextColor;
+    exitTextRef.style.fontFamily = font;
+    exitTextRef.style.fontWeight = '700';
+    changeStyleQuitListener();
+}
+
+function changeStyleQuitListener() {
+    let exitRef = document.getElementById('quitButton') as HTMLElement | HTMLStyleElement;
+    let exitTextRef = document.getElementById('quitText') as HTMLElement | HTMLStyleElement;
+    exitRef.addEventListener("mouseenter", () => {
+        exitRef.style.backgroundColor = style.exitHoverColor;
+        if (style.exitHoverTextColor) exitTextRef.style.color = style.exitHoverTextColor;
+    });
+    exitRef.addEventListener("mouseleave", () => {
+        exitRef.style.backgroundColor = style.exitColor;
+        exitTextRef.style.color = style.exitTextColor;
+    });
+    exitRef.addEventListener("click", () => {
+        closeDialog(); window.location.href = "/pages/settings.html";
+    })
 }
 
 function changeStyleCard(amount: number) {
@@ -136,4 +268,25 @@ function changeStyleCard(amount: number) {
         cardRef.style.height = style.height;
         if (style.cardRadius) cardImgRef.style.borderRadius = style.cardRadius;
     }
+}
+
+function dialogEventListener() {
+    let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
+    let propagationRef = document.getElementById('propagation') as HTMLDialogElement;
+    dialogRef.addEventListener("click", () => { closeDialog() });
+    propagationRef.addEventListener("click", (event) => { stopPropagation(event) });
+}
+
+function openDialog(): void {
+    let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
+    dialogRef?.showModal();
+}
+
+function closeDialog(): void {
+    let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
+    dialogRef?.close();
+}
+
+function stopPropagation(event: MouseEvent): void {
+    event.stopPropagation();
 }

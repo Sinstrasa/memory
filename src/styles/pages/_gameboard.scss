@@ -32,6 +32,7 @@ p {
 
         &--text {
             color: colors.$player-blue-color;
+            font-weight: 700;
         }
     }
 
@@ -41,6 +42,7 @@ p {
 
         &--text {
             color: colors.$player-orange-color;
+            font-weight: 700;
         }
     }
 
@@ -118,4 +120,36 @@ main {
             opacity: 30%;
         }
     }
+}
+
+dialog {
+    @include mixins.center-content();
+    margin: auto;
+    padding: 0px;
+    width: 540px;
+    border: none;
+
+    &:not([open]) {
+        display: none;
+    }
+
+    &::backdrop {
+        backdrop-filter: blur(4px);
+        background-color: rgba(0, 0, 0, 0.4);
+    }
+}
+
+.dialog_style {
+    @include mixins.center-content(column);
+    gap: 54px;
+    padding: 40px;
+}
+
+.question>p {
+    font-size: 28px;
+}
+
+.selection {
+    @include mixins.center-content();
+    gap: 24px;
 }

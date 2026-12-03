@@ -35,21 +35,21 @@ export function playerScoreTemplate(imageBlue: string, imageOrange: string, play
             src="${imageBlue}"
             alt="Blue Player"/>
           <p class="player__blue--text">${playerBlue}</p>
-          <p class="player__blue--text">0</p>
+          <p class="player__blue--text" id="scoreBlue">0</p>
         </div>
         <div class="player__orange" id="orangePlayer">
           <img
             src="${imageOrange}"
             alt="Orange Player"/>
           <p class="player__orange--text">${playerOrange}</p>
-          <p class="player__orange--text">6</p>
+          <p class="player__orange--text" id="scoreOrange">6</p>
         </div>
       </section>`;
 }
 
 export function currentPlayerTemplate(imagePlayer: string = '/assets/themes/all_themes/player_white.svg') {
   return `<section class="active_player">
-        <p>Current Player:</p>
+        <p id="headerMiddle">Current Player:</p>
         <img id="currentPlayer"
           src="${imagePlayer}"
           alt="Current Player"/>
@@ -62,7 +62,7 @@ export function exitGameTemplate(imageExit: string) {
           <img
             src="${imageExit}"
             alt="Exit Icon"/>
-          <p>Exit game</p>
+          <p id="exitGameText">Exit game</p>
         </button>
       </section>`;
 }
