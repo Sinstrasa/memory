@@ -2,7 +2,7 @@ import '../main.scss';
 import '../styles/pages/_settings.scss';
 import { optionTemplate, selectedOptionTemplate } from './template';
 import { settingsTheme, settingsPlayer, settingsBoard } from './interfaces';
-import { saveToLocalStorage } from '../main';
+import { saveToLocalStorage } from '../scripts/variables';
 
 initialise();
 
@@ -15,6 +15,7 @@ function initialise() {
     selectPlayer();
     selectBoard();
     checkSelectedOption('gameThemes', 1, settingsTheme[0].name);
+    toGameboard();
 }
 
 /**
@@ -144,4 +145,9 @@ function checkSelectedOption(id: string, index: number, input: string) {
     optionRef.innerHTML += selectedOptionTemplate();
     let inputRef = document.getElementById(input) as HTMLInputElement;
     inputRef.checked = true;
+}
+
+function toGameboard() {
+    let playRef = document.getElementById('startButton') as HTMLElement;
+    playRef.addEventListener("click", () => { window.location.href = "/pages/gameboard.html"; });
 }

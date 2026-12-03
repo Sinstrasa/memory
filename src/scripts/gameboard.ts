@@ -1,7 +1,7 @@
 import '../main.scss';
 import '../styles/pages/_gameboard.scss';
 import '../styles/abstract/_colors.scss';
-import { chosenTheme, chosenPlayer, chosenBoard, loadFromLocalStorage } from '../main';
+import { chosenTheme, chosenPlayer, chosenBoard, loadFromLocalStorage } from '../scripts/variables';
 import { Theme, cvTheme, gaTheme, dpTheme, foTheme } from './interfaces';
 import { cardTemplate, playerScoreTemplate, currentPlayerTemplate, exitGameTemplate } from './template';
 

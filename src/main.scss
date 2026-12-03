@@ -51,7 +51,7 @@ h2 {
     color: colors.$home-color-text;
 }
 
-a {
+.start_game {
     @include mixins.center-content();
     gap: 20px;
     padding: 24px;
@@ -81,6 +81,6 @@ a {
     transition: transform 200ms ease-in-out;
 }
 
-a:hover>.play_icon {
+button:hover>.play_icon {
     transform: scaleX(1.05) scaleY(1.05) rotate(-22.5deg);
 }

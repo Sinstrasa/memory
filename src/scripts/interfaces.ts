@@ -72,6 +72,7 @@ export interface Cards {
     pictures: string[];
     width: string;
     height: string;
+    // cardShadow?: string;
 }
 
 export interface Dialog {
@@ -80,6 +81,7 @@ export interface Dialog {
     buttonsPadding: string;
     buttonsSize: string;
     buttonBorder: string;
+    // buttonShadow: string;
     backText: string;
     backTextColor: string;
     backColor: string;
