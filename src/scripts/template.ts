@@ -8,18 +8,18 @@ export function optionTemplate(id: string, index: number, option: string) {
 }
 
 export function selectedOptionTemplate() {
-  return `<img src="/public/assets/images/arrow.svg" alt="Selected Option Arrow">`
+  return `<img src="/assets/images/arrow.svg" alt="Selected Option Arrow">`
 }
 
-export function cardTemplate(cover: string, face: string, index: number) {
-  return `<button class="card" id="cardNr${index.toString()}">
+export function cardTemplate(cover: string, face: string, amount: number, index: number) {
+  return `<button class="card" id="cardNr${amount.toString()}">
         <section class="card__inner">
           <div class="card__cover">
             <img
               src="${cover}"
               alt="Face of the Card"/>
           </div>
-          <div class="card__cover card__cover--back" id="cardImage">
+          <div class="card__cover card__cover--back" id="cardImage${amount.toString()}">
             <img  id="pictureNr${index.toString()}"
               src="${face}"
               alt="Picture of the Card"/>

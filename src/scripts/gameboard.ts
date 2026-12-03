@@ -23,30 +23,31 @@ function initialiseBoard() {
     changeSizeOfBoard();
     let amount: number = chosenCards();
     for (let subindex: number = 1; subindex <= amount; subindex++) {
-        boardRef.innerHTML += cardTemplate(style.cardCover, style.pictures[index - 1], index);
+        boardRef.innerHTML += cardTemplate(style.cardCover, style.pictures[index - 1], subindex, index);
         if (subindex % 2 == 0) index++;
     }
     document.querySelectorAll<HTMLElement>('.card__cover--back').forEach((card) => {
         card.style.backgroundColor = style.cardBg;
     });
+    changeStyleCard(amount);
 }
 
 function changeSizeOfBoard() {
     let boardRef = document.getElementById('board') as HTMLStyleElement;
     switch (chosenBoard) {
         case 3:
-            boardRef.style.height = '750px';
-            boardRef.style.width = '750px';
+            boardRef.style.height = '765px';
+            boardRef.style.width = '765px';
             boardRef.style.gap = '6px'
             break;
         case 2:
-            boardRef.style.height = '530px';
-            boardRef.style.width = '750px';
+            boardRef.style.height = '540px';
+            boardRef.style.width = '765px';
             boardRef.style.gap = '6px'
             break;
         default:
-            boardRef.style.height = '530px';
-            boardRef.style.width = '530px';
+            boardRef.style.height = '540px';
+            boardRef.style.width = '540px';
             boardRef.style.gap = '16px'
             break;
     }
@@ -125,4 +126,14 @@ function changeStyleExit(border: string = '10px') {
     else exitRef.style.border = 'none';
     exitRef.style.borderRadius = border;
     exitRef.style.backgroundColor = style.buttonColor;
+}
+
+function changeStyleCard(amount: number) {
+    for (let subindex = 1; subindex <= amount; subindex++) {
+        let cardRef = document.getElementById('cardNr' + subindex.toString()) as HTMLStyleElement;
+        let cardImgRef = document.getElementById('cardImage' + subindex.toString()) as HTMLStyleElement;
+        cardRef.style.width = style.width;
+        cardRef.style.height = style.height;
+        if (style.cardRadius) cardImgRef.style.borderRadius = style.cardRadius;
+    }
 }

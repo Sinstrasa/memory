@@ -68,31 +68,34 @@ export let settingsBoard = [
 export interface Cards {
     cardCover: string;
     cardBg: string;
+    cardRadius?: string;
     pictures: string[];
-    // width: string;
-    // height: string;
+    width: string;
+    height: string;
 }
 
 export interface Theme extends Cards {
     playerBlue: string;
     playerOrange: string;
-    // currentPlayer: string;
     bgColor: string;
     textColor: string;
     fontFamily: string;
     headerColor?: string;
-    // scoreRadius?: string 
+    scoreRadius?: string;
     buttonColor: string;
     buttonBorderColor?: string;
     exitImage: string;
 }
 
 export let cvTheme: Theme = {
+    width: '120px',
+    height: '120px',
     playerBlue: '/assets/themes/code_vibe_theme/arrow_blue.svg',
     playerOrange: '/assets/themes/code_vibe_theme/arrow_orange.svg',
     bgColor: 'var(--home-color-bg)',
     textColor: 'var(--home-color-text)',
     fontFamily: 'Red Rose',
+    scoreRadius: '0px',
     buttonColor: 'var(--cv-color-button-bg)',
     buttonBorderColor: 'var(--cv-color-border)',
     exitImage: '/assets/themes/all_themes/exit.svg',
@@ -121,6 +124,8 @@ export let cvTheme: Theme = {
 };
 
 export let gaTheme: Theme = {
+    width: '105px',
+    height: '120px',
     playerBlue: '/assets/themes/all_themes/player_blue.svg',
     playerOrange: '/assets/themes/all_themes/player_orange.svg',
     bgColor: "var(--ga-color-bg)",
@@ -132,6 +137,7 @@ export let gaTheme: Theme = {
     exitImage: '/assets/themes/all_themes/exit.svg',
     cardCover: '/assets/themes/game_theme/card_cover.png',
     cardBg: 'var(--ga-color-card-bg)',
+    cardRadius: '12px',
     pictures: [
         '/assets/themes/game_theme/card_pic_1.svg',
         '/assets/themes/game_theme/card_pic_2.svg',
@@ -155,6 +161,8 @@ export let gaTheme: Theme = {
 };
 
 export let dpTheme: Theme = {
+    width: '120px',
+    height: '100px',
     playerBlue: '/assets/themes/all_themes/player_blue.svg',
     playerOrange: '/assets/themes/all_themes/player_orange.svg',
     bgColor: 'var(--dp-color-bg)',
@@ -165,6 +173,7 @@ export let dpTheme: Theme = {
     exitImage: '/assets/themes/da_project_theme/exit.svg',
     cardCover: '/assets/themes/da_project_theme/card_cover.png',
     cardBg: 'var(--dp-color-card-bg)',
+    cardRadius: '13px',
     pictures: [
         '/assets/themes/da_project_theme/card_pic_1.svg',
         '/assets/themes/da_project_theme/card_pic_2.svg',
@@ -188,6 +197,8 @@ export let dpTheme: Theme = {
 };
 
 export let foTheme: Theme = {
+    width: '122px',
+    height: '122px',
     playerBlue: '/assets/themes/all_themes/player_blue.svg',
     playerOrange: '/assets/themes/all_themes/player_orange.svg',
     bgColor: 'var(--fo-color-bg)',
