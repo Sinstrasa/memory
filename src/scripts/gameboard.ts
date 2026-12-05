@@ -6,31 +6,37 @@ import { styleBoard, Theme, styleTheme } from './interfaces';
 import { cardTemplate, playerScoreTemplate, currentPlayerTemplate, exitGameTemplate } from './template';
 
 let style: Theme;
+let amount: number;
 
 initialise();
 
 function initialise() {
     loadFromLocalStorage();
     style = styleTheme[chosenTheme - 1];
+    if (chosenBoard) amount = styleBoard[chosenBoard - 1].amount;
+    resetPictures();
     changeThemeBoard();
     initialiseBoard();
     dialogEventListener();
 }
 
+function resetPictures() {
+    for (let subindex = 0; subindex < style.pictures.length; subindex++) {
+        style.pictures[subindex][1] = 0;
+    }
+}
+
 function initialiseBoard() {
     if (chosenBoard) {
         let boardRef = document.getElementById('board') as HTMLElement;
-        let amount: number = styleBoard[chosenBoard - 1].amount;
-        let index: number = 1;
+        let index: number;
         boardRef.innerHTML = '';
         changeSizeOfBoard();
         for (let subindex: number = 1; subindex <= amount; subindex++) {
-            boardRef.innerHTML += cardTemplate(style.cardCover, style.pictures[index - 1], subindex, index);
-            if (subindex % 2 == 0) index++;
+            index = randomNumber();
+            boardRef.innerHTML += cardTemplate(style.cardCover, style.pictures[index][0], subindex, index);
         }
-        document.querySelectorAll<HTMLElement>('.card__cover--back').forEach((card) => {
-            card.style.backgroundColor = style.cardBg;
-        });
+        document.querySelectorAll<HTMLElement>('.card__cover--back').forEach((card) => { card.style.backgroundColor = style.cardBg; });
         changeStyleCard(amount);
     }
 }
@@ -42,6 +48,16 @@ function changeSizeOfBoard() {
         boardRef.style.height = styleBoard[chosenBoard - 1].height;
         boardRef.style.gap = styleBoard[chosenBoard - 1].gap;
     }
+}
+
+function randomNumber() {
+    let index: number = Math.floor(Math.random() * (amount / 2 - 1));
+    while (style.pictures[index][1] == 2) {
+        index--;
+        if (index < 0) index = amount / 2 - 1;
+    }
+    style.pictures[index][1]++;
+    return index;
 }
 
 function changeThemeBoard() {

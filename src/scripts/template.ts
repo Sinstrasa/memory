@@ -42,7 +42,7 @@ export function playerScoreTemplate(imageBlue: string, imageOrange: string, play
             src="${imageOrange}"
             alt="Orange Player"/>
           <p class="player__orange--text">${playerOrange}</p>
-          <p class="player__orange--text" id="scoreOrange">6</p>
+          <p class="player__orange--text" id="scoreOrange">0</p>
         </div>
       </section>`;
 }
