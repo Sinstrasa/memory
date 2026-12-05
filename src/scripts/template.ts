@@ -15,34 +15,30 @@ export function cardTemplate(cover: string, face: string, amount: number, index:
   return `<button class="card" id="cardNr${amount.toString()}">
         <section class="card__inner">
           <div class="card__cover">
-            <img
-              src="${cover}"
-              alt="Face of the Card"/>
+            <img src="${cover}" alt="Face of the Card"/>
           </div>
           <div class="card__cover card__cover--back" id="cardImage${amount.toString()}">
-            <img  id="pictureNr${index.toString()}"
-              src="${face}"
-              alt="Picture of the Card"/>
+            <img id="pictureNr${index.toString()}" src="${face}" alt="Picture of the Card"/>
           </div>
         </section>
       </button>`;
 }
 
-export function playerScoreTemplate(imageBlue: string, imageOrange: string, playerBlue: string = '', playerOrange: string = '') {
+export function playerScoreTemplate(imageBlue: string, imageOrange: string, playerBlue: string = '', playerOrange: string = '', scoreBlue: number, scoreOrange: number) {
   return `<section class="player" id="scoreBoard">
         <div class="player__blue" id="bluePlayer">
           <img
             src="${imageBlue}"
             alt="Blue Player"/>
           <p class="player__blue--text">${playerBlue}</p>
-          <p class="player__blue--text" id="scoreBlue">0</p>
+          <p class="player__blue--text" id="scoreBlue">${scoreBlue}</p>
         </div>
         <div class="player__orange" id="orangePlayer">
           <img
             src="${imageOrange}"
             alt="Orange Player"/>
           <p class="player__orange--text">${playerOrange}</p>
-          <p class="player__orange--text" id="scoreOrange">0</p>
+          <p class="player__orange--text" id="scoreOrange">${scoreOrange}</p>
         </div>
       </section>`;
 }

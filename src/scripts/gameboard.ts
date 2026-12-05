@@ -1,12 +1,18 @@
 import '../main.scss';
 import '../styles/pages/_gameboard.scss';
 import '../styles/abstract/_colors.scss';
-import { chosenTheme, chosenPlayer, chosenBoard, loadFromLocalStorage } from '../scripts/variables';
+import { chosenTheme, chosenPlayer, chosenBoard, setChosenPlayer, loadFromLocalStorage } from '../scripts/variables';
 import { styleBoard, Theme, styleTheme } from './interfaces';
 import { cardTemplate, playerScoreTemplate, currentPlayerTemplate, exitGameTemplate } from './template';
 
 let style: Theme;
 let amount: number;
+let pictureOne: string | null;
+let cardOne: string | null;
+let pictureTwo: string | null;
+let cardTwo: string | null;
+let scoreBlue: number = 0;
+let scoreOrange: number = 0;
 
 initialise();
 
@@ -15,8 +21,8 @@ function initialise() {
     style = styleTheme[chosenTheme - 1];
     if (chosenBoard) amount = styleBoard[chosenBoard - 1].amount;
     resetPictures();
-    changeThemeBoard();
     initialiseBoard();
+    changeThemeBoard();
     dialogEventListener();
 }
 
@@ -117,11 +123,10 @@ function changeThemeFo() {
 function changeHeader(player: string = '/assets/themes/all_themes/player_white.svg', nameBlue: string = '', nameOrange: string = '') {
     let headerRef = document.getElementById('header') as HTMLElement | HTMLStyleElement;
     headerRef.innerHTML = '';
-    headerRef.innerHTML += playerScoreTemplate(style.playerBlue, style.playerOrange, nameBlue, nameOrange);
+    headerRef.innerHTML += playerScoreTemplate(style.playerBlue, style.playerOrange, nameBlue, nameOrange, scoreBlue, scoreOrange);
     headerRef.innerHTML += currentPlayerTemplate(player);
     headerRef.innerHTML += exitGameTemplate(style.exitImage);
-    if (style.headerColor) headerRef.style.backgroundColor = style.headerColor;
-    else headerRef.style.backgroundColor = '';
+    style.headerColor ? headerRef.style.backgroundColor = style.headerColor : '';
     document.querySelectorAll<HTMLElement>('p').forEach((p) => {
         p.style.fontFamily = style.fontFamily;
         if (!p.classList.contains('player__blue--text') && !p.classList.contains('player__orange--text')) {
@@ -248,19 +253,100 @@ function changeStyleCard(amount: number) {
         let cardImgRef = document.getElementById('cardImage' + subindex.toString()) as HTMLStyleElement;
         cardRef.style.width = style.width;
         cardRef.style.height = style.height;
-        turnCard('cardNr' + subindex.toString());
+        cardEventListener('cardNr' + subindex.toString());
         if (style.cardRadius) cardImgRef.style.borderRadius = style.cardRadius;
     }
 }
 
-function turnCard(id: string) {
+function cardEventListener(id: string) {
     const cardRef = document.getElementById(id) as HTMLElement;
     if (cardRef) {
         cardRef.addEventListener("click", event => {
             const card = (event.target as HTMLElement).closest(".card") as HTMLButtonElement;
             if (card) card.classList.toggle('is_flipped');
-        });
+            const pictureId = card.querySelector('img[id^="pictureNr"]')?.id;
+            if (pictureId) setValueCards(pictureId, id);
+        }, { once: true });
     }
+}
+
+function setValueCards(id: string, card: string) {
+    if (pictureOne != null) {
+        pictureTwo = id;
+        cardTwo = card;
+        checkChosenCards(chosenPlayer == 1 ? 'scoreBlue' : 'scoreOrange');
+    } else {
+        pictureOne = id;
+        cardOne = card;
+    }
+}
+
+function checkChosenCards(id: string) {
+    if (pictureOne != pictureTwo) {
+        changePlayer();
+        turnCard();
+    } else increaseScore(id);
+    resetChosenCards();
+}
+
+function changePlayer() {
+    const playerRef = document.getElementById('currentPlayer') as HTMLImageElement || HTMLStyleElement;
+    if (style == styleTheme[0]) {
+        if (chosenPlayer == 1) {
+            playerRef.src = style.playerOrange;
+            setChosenPlayer(2);
+        } else {
+            playerRef.src = style.playerBlue;
+            setChosenPlayer(1);
+        }
+    } else {
+        if (chosenPlayer == 1) {
+            playerRef.style.backgroundColor = 'var(--player-orange-color)';
+            setChosenPlayer(2);
+        } else {
+            playerRef.style.backgroundColor = 'var(--player-blue-color)';
+            setChosenPlayer(1);
+        }
+    }
+}
+
+function turnCard() {
+    if (cardOne && cardTwo) {
+        const cardRefOne = document.getElementById(cardOne) as HTMLElement;
+        const cardRefTwo = document.getElementById(cardTwo) as HTMLElement;
+        cardRefTwo.addEventListener("transitionend", () => {
+            cardRefOne.classList.toggle('is_flipped');
+            cardRefTwo.classList.toggle('is_flipped');
+        }, { once: true });
+        cardEventListener(cardOne);
+        cardEventListener(cardTwo);
+    }
+}
+
+function increaseScore(id: string) {
+    if (cardOne && cardTwo) {
+        const cardRefOne = document.getElementById(cardOne) as HTMLStyleElement;
+        const cardRefTwo = document.getElementById(cardTwo) as HTMLStyleElement;
+        const scoreRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
+        if (chosenPlayer == 1) {
+            scoreBlue++;
+            scoreRef.innerHTML = `${scoreBlue}`;
+            cardRefOne.style.border = '5px solid var(--player-blue-color)';
+            cardRefTwo.style.border = '5px solid var(--player-blue-color)';
+        } else {
+            scoreOrange++;
+            scoreRef.innerHTML = `${scoreOrange}`;
+            cardRefOne.style.border = '5px solid var(--player-orange-color)';
+            cardRefTwo.style.border = '5px solid var(--player-orange-color)';
+        }
+    }
+}
+
+function resetChosenCards() {
+    pictureOne = null;
+    cardOne = null;
+    pictureTwo = null;
+    cardTwo = null;
 }
 
 function dialogEventListener() {
@@ -290,7 +376,6 @@ function closeAnimation() {
     dialogRef.addEventListener("animationend", () => {
         dialogRef.classList.remove('slide_up');
         closeDialog();
-    },
-        { once: true }
+    }, { once: true }
     );
 }
