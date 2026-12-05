@@ -2,7 +2,7 @@ import '../main.scss';
 import '../styles/pages/_gameboard.scss';
 import '../styles/abstract/_colors.scss';
 import { chosenTheme, chosenPlayer, chosenBoard, loadFromLocalStorage } from '../scripts/variables';
-import { Theme, cvTheme, gaTheme, dpTheme, foTheme } from './interfaces';
+import { styleBoard, Theme, styleTheme } from './interfaces';
 import { cardTemplate, playerScoreTemplate, currentPlayerTemplate, exitGameTemplate } from './template';
 
 let style: Theme;
@@ -11,70 +11,36 @@ initialise();
 
 function initialise() {
     loadFromLocalStorage();
-    style = chosenStyle();
+    style = styleTheme[chosenTheme - 1];
     changeThemeBoard();
     initialiseBoard();
     dialogEventListener();
 }
 
 function initialiseBoard() {
-    let boardRef = document.getElementById('board') as HTMLElement;
-    let amount: number = chosenCards();
-    let index: number = 1;
-    boardRef.innerHTML = '';
-    changeSizeOfBoard();
-    for (let subindex: number = 1; subindex <= amount; subindex++) {
-        boardRef.innerHTML += cardTemplate(style.cardCover, style.pictures[index - 1], subindex, index);
-        if (subindex % 2 == 0) index++;
+    if (chosenBoard) {
+        let boardRef = document.getElementById('board') as HTMLElement;
+        let amount: number = styleBoard[chosenBoard - 1].amount;
+        let index: number = 1;
+        boardRef.innerHTML = '';
+        changeSizeOfBoard();
+        for (let subindex: number = 1; subindex <= amount; subindex++) {
+            boardRef.innerHTML += cardTemplate(style.cardCover, style.pictures[index - 1], subindex, index);
+            if (subindex % 2 == 0) index++;
+        }
+        document.querySelectorAll<HTMLElement>('.card__cover--back').forEach((card) => {
+            card.style.backgroundColor = style.cardBg;
+        });
+        changeStyleCard(amount);
     }
-    document.querySelectorAll<HTMLElement>('.card__cover--back').forEach((card) => {
-        card.style.backgroundColor = style.cardBg;
-    });
-    changeStyleCard(amount);
 }
 
 function changeSizeOfBoard() {
     let boardRef = document.getElementById('board') as HTMLStyleElement;
-    switch (chosenBoard) {
-        case 3:
-            boardRef.style.height = '765px';
-            boardRef.style.width = '765px';
-            boardRef.style.gap = '6px'
-            break;
-        case 2:
-            boardRef.style.height = '540px';
-            boardRef.style.width = '765px';
-            boardRef.style.gap = '6px'
-            break;
-        default:
-            boardRef.style.height = '540px';
-            boardRef.style.width = '540px';
-            boardRef.style.gap = '16px'
-            break;
-    }
-}
-
-function chosenStyle() {
-    switch (chosenTheme) {
-        case 4:
-            return foTheme;
-        case 3:
-            return dpTheme;
-        case 2:
-            return gaTheme;
-        default:
-            return cvTheme;
-    }
-}
-
-function chosenCards() {
-    switch (chosenBoard) {
-        case 3:
-            return 36;
-        case 2:
-            return 24;
-        default:
-            return 16;
+    if (chosenBoard) {
+        boardRef.style.width = styleBoard[chosenBoard - 1].width;
+        boardRef.style.height = styleBoard[chosenBoard - 1].height;
+        boardRef.style.gap = styleBoard[chosenBoard - 1].gap;
     }
 }
 
@@ -168,7 +134,7 @@ function changeStylePlayer() {
     let textRef = document.getElementById('headerMiddle') as HTMLStyleElement;
     playerRef.style.borderRadius = '3px';
     playerRef.style.padding = '4px 8px';
-    if (style != cvTheme) {
+    if (style != styleTheme[0]) {
         if (chosenPlayer == 1) playerRef.style.backgroundColor = "var(--player-blue-color)";
         else playerRef.style.backgroundColor = "var(--player-orange-color)";
     }
@@ -226,7 +192,7 @@ function changeStyleBackListener() {
         backRef.style.backgroundColor = style.backColor;
         backTextRef.style.color = style.backTextColor;
     });
-    backRef.addEventListener("click", () => { closeDialog() });
+    backRef.addEventListener("click", () => { closeAnimation() });
 }
 
 function changeStyleQuit(font: string = style.fontFamily) {
@@ -266,14 +232,25 @@ function changeStyleCard(amount: number) {
         let cardImgRef = document.getElementById('cardImage' + subindex.toString()) as HTMLStyleElement;
         cardRef.style.width = style.width;
         cardRef.style.height = style.height;
+        turnCard('cardNr' + subindex.toString());
         if (style.cardRadius) cardImgRef.style.borderRadius = style.cardRadius;
+    }
+}
+
+function turnCard(id: string) {
+    const cardRef = document.getElementById(id) as HTMLElement;
+    if (cardRef) {
+        cardRef.addEventListener("click", event => {
+            const card = (event.target as HTMLElement).closest(".card") as HTMLButtonElement;
+            if (card) card.classList.toggle('is_flipped');
+        });
     }
 }
 
 function dialogEventListener() {
     let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
     let propagationRef = document.getElementById('propagation') as HTMLDialogElement;
-    dialogRef.addEventListener("click", () => { closeDialog() });
+    dialogRef.addEventListener("click", () => { closeAnimation() });
     propagationRef.addEventListener("click", (event) => { stopPropagation(event) });
 }
 
@@ -289,4 +266,15 @@ function closeDialog(): void {
 
 function stopPropagation(event: MouseEvent): void {
     event.stopPropagation();
+}
+
+function closeAnimation() {
+    let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
+    dialogRef.classList.add('slide_up');
+    dialogRef.addEventListener("animationend", () => {
+        dialogRef.classList.remove('slide_up');
+        closeDialog();
+    },
+        { once: true }
+    );
 }
