@@ -107,4 +107,19 @@ footer {
     >p {
         font-size: 20px;
     }
+
+    &:disabled {
+        transform: none;
+        transition: none;
+        background-color: colors.$setting-color-button-disable;
+
+        >p {
+            color: colors.$setting-color-button-disable-text;
+        }
+
+        >img {
+            transform: none;
+            transition: none;
+        }
+    }
 }
