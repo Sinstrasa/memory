@@ -4,6 +4,9 @@ export let chosenTheme: number = 1;
 export let chosenPlayer: number | null = null;
 export let chosenBoard: number | null = null;
 
+/**
+ * sets the chosen option to the fitting number
+ */
 export function setChosenTheme(index: number) {
     chosenTheme = index;
 }
@@ -16,6 +19,9 @@ export function setChosenBoard(index: number) {
     chosenBoard = index;
 }
 
+/**
+ * saves the options in the local storage to use later on
+ */
 export function saveToLocalStorage(variable: number, index: number) {
     switch (variable) {
         case 1:
@@ -30,6 +36,9 @@ export function saveToLocalStorage(variable: number, index: number) {
     }
 }
 
+/**
+ * loads the chosen option from the local storage
+ */
 export function loadFromLocalStorage() {
     chosenTheme = Number(localStorage.getItem('chosenTheme'));
     chosenPlayer = Number(localStorage.getItem('chosenPlayer'));

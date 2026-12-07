@@ -11,7 +11,7 @@ let chosenBoard : boolean | null = null;
 initialise();
 
 /**
- * loads all relevant functions at the start
+ * loads all relevant functions
  */
 function initialise() {
     loadTemplate();
@@ -157,12 +157,18 @@ function checkSelectedOption(id: string, index: number, input: string) {
     inputRef.checked = true;
 }
 
-function toGameboard() {
-    let playRef = document.getElementById('startButton') as HTMLElement;
-    playRef.addEventListener("click", () => { window.location.href = "/pages/gameboard.html"; });
-}
-
+/**
+ * enables the button if all options are activated
+ */
 function enableButton() {
     const buttonRef = document.getElementById('startButton') as HTMLStyleElement;
     if (chosenTheme && chosenPlayer && chosenBoard) buttonRef.disabled = false;
+}
+
+/**
+ * sends the user to the game
+ */
+function toGameboard() {
+    let playRef = document.getElementById('startButton') as HTMLElement;
+    playRef.addEventListener("click", () => { window.location.href = "/pages/gameboard.html"; });
 }

@@ -3,20 +3,25 @@ import '../styles/pages/_gameboard.scss';
 import '../styles/abstract/_colors.scss';
 import { chosenTheme, chosenPlayer, chosenBoard, loadFromLocalStorage } from '../scripts/variables';
 import { styleBoard, Theme, styleTheme } from './interfaces';
-import { cardTemplate, playerScoreTemplate, currentPlayerTemplate, exitGameTemplate, gameOverTemplate, gameOverImageTemplate, showScoreTemplate, gameOverTextTemplate, endscreenTemplate, endscreenTextDrawTemplate, endscreenImageDrawTemplate, endscreenTextTemplate } from './template';
+import { cardTemplate, playerScoreTemplate, currentPlayerTemplate, exitGameTemplate } from './template';
+import { dialogEventListener, changeStyleDialog, openDialog } from './dialog';
+import { checkScore } from './gameover';
 
-let style: Theme;
-let amount: number;
+export let style: Theme;
+export let amount: number;
 let pictureOne: string | null;
 let cardOne: string | null;
 let pictureTwo: string | null;
 let cardTwo: string | null;
-let scoreBlue: number = 0;
-let scoreOrange: number = 0;
+export let scoreBlue: number = 0;
+export let scoreOrange: number = 0;
 let currentPlayer: number;
 
 initialise();
 
+/**
+ * loads all relevant functions
+ */
 function initialise() {
     loadFromLocalStorage();
     style = styleTheme[chosenTheme - 1];
@@ -28,12 +33,18 @@ function initialise() {
     dialogEventListener();
 }
 
+/**
+ * resets the amount of all used cards back to zero
+ */
 function resetPictures() {
     for (let subindex = 0; subindex < style.pictures.length; subindex++) {
         style.pictures[subindex][1] = 0;
     }
 }
 
+/**
+ * 
+ */
 function initialiseBoard() {
     if (chosenBoard) {
         let boardRef = document.getElementById('board') as HTMLElement;
@@ -49,6 +60,9 @@ function initialiseBoard() {
     }
 }
 
+/**
+ * changes the style of the board depending on the difficulty
+ */
 function changeSizeOfBoard() {
     let boardRef = document.getElementById('board') as HTMLStyleElement;
     if (chosenBoard) {
@@ -58,6 +72,9 @@ function changeSizeOfBoard() {
     }
 }
 
+/**
+ * gives an random number to an akkumulator and checks if this number has been used more than twice
+ */
 function randomNumber() {
     let index: number = Math.floor(Math.random() * (amount / 2 - 1));
     while (style.pictures[index][1] == 2) {
@@ -68,6 +85,9 @@ function randomNumber() {
     return index;
 }
 
+/**
+ * changes the style of the board depending on the theme
+ */
 function changeThemeBoard() {
     if (style == styleTheme[0]) changeThemeCv();
     else if (style == styleTheme[1]) changeThemeGa();
@@ -75,6 +95,9 @@ function changeThemeBoard() {
     else changeThemeFo();
 }
 
+/**
+ * these functions change the look of the whole board and the cards
+ */
 function changeThemeCv() {
     if (chosenPlayer == 1) changeHeader(style.playerBlue, 'Blue', 'Orange');
     else changeHeader(style.playerOrange, 'Blue', 'Orange');
@@ -112,6 +135,9 @@ function changeThemeFo() {
     changeStyleDialog(style.scoreFont, '600');
 }
 
+/**
+ * changes the style of the header
+ */
 function changeHeader(player: string = '/assets/themes/all_themes/player_white.svg', nameBlue: string = '', nameOrange: string = '') {
     let headerRef = document.getElementById('header') as HTMLElement | HTMLStyleElement;
     headerRef.innerHTML = '';
@@ -127,11 +153,17 @@ function changeHeader(player: string = '/assets/themes/all_themes/player_white.s
     });
 }
 
+/**
+ * changes the style of the background
+ */
 function changeStyleBoard() {
     let bodyRef = document.querySelector<HTMLElement>('body');
     if (bodyRef) bodyRef.style.backgroundColor = style.bgColor;
 }
 
+/**
+ * changes the style of the scoreboard in the header
+ */
 function changeStyleScore(font: string = style.fontFamily) {
     let scoreRef = document.getElementById('scoreBoard') as HTMLStyleElement;
     let blueRef = document.getElementById('scoreBlue') as HTMLStyleElement;
@@ -142,6 +174,9 @@ function changeStyleScore(font: string = style.fontFamily) {
     orangeRef.style.fontFamily = font;
 }
 
+/**
+ * changes the style of the current player display
+ */
 function changeStylePlayer() {
     let playerRef = document.getElementById('currentPlayer') as HTMLStyleElement;
     let textRef = document.getElementById('headerMiddle') as HTMLStyleElement;
@@ -154,6 +189,9 @@ function changeStylePlayer() {
     textRef.style.fontWeight = style.fontWeight;
 }
 
+/**
+ * changes the style of the exit button
+ */
 function changeStyleExit(font: string = style.fontFamily, color: string = style.textColor) {
     let exitRef = document.getElementById('exitButton') as HTMLElement | HTMLStyleElement;
     let exitTextRef = document.getElementById('exitGameText') as HTMLStyleElement;
@@ -166,79 +204,9 @@ function changeStyleExit(font: string = style.fontFamily, color: string = style.
     exitRef.addEventListener("click", () => { openDialog() });
 }
 
-function changeStyleDialog(font: string = style.fontFamily, weight: string = '700') {
-    let dialogRef = document.querySelector<HTMLStyleElement>("dialog");
-    let questionRef = document.getElementById('question');
-    if (dialogRef) dialogRef.style.borderRadius = style.dialogRadius + 'px';
-    if (questionRef) {
-        questionRef.style.fontFamily = style.fontFamily;
-        questionRef.style.color = style.dialogText;
-        questionRef.style.fontWeight = weight;
-    }
-    changeStyleBack(font);
-    changeStyleQuit(font);
-}
-
-function changeStyleBack(font: string = style.fontFamily) {
-    let backRef = document.getElementById('backButton') as HTMLElement | HTMLStyleElement;
-    let backTextRef = document.getElementById('backText') as HTMLElement | HTMLStyleElement;
-    backRef.style.backgroundColor = style.backColor;
-    backRef.style.padding = style.buttonsPadding;
-    backRef.style.border = style.buttonBorder;
-    backRef.style.borderRadius = `${parseFloat(style.dialogRadius) / 2}px`;
-    backTextRef.innerHTML = style.backText;
-    backTextRef.style.fontSize = style.buttonsSize;
-    backTextRef.style.color = style.backTextColor;
-    backTextRef.style.fontFamily = font;
-    backTextRef.style.fontWeight = '700';
-    changeStyleBackListener();
-}
-
-function changeStyleBackListener() {
-    let backRef = document.getElementById('backButton') as HTMLElement | HTMLStyleElement;
-    let backTextRef = document.getElementById('backText') as HTMLElement | HTMLStyleElement;
-    backRef.addEventListener("mouseenter", () => {
-        backRef.style.backgroundColor = style.backHoverColor;
-        if (style.backHoverTextColor) backTextRef.style.color = style.backHoverTextColor;
-    });
-    backRef.addEventListener("mouseleave", () => {
-        backRef.style.backgroundColor = style.backColor;
-        backTextRef.style.color = style.backTextColor;
-    });
-    backRef.addEventListener("click", () => { closeAnimation() });
-}
-
-function changeStyleQuit(font: string = style.fontFamily) {
-    let exitRef = document.getElementById('quitButton') as HTMLElement | HTMLStyleElement;
-    let exitTextRef = document.getElementById('quitText') as HTMLElement | HTMLStyleElement;
-    exitRef.style.backgroundColor = style.exitColor;
-    exitRef.style.padding = style.buttonsPadding
-    exitRef.style.border = style.buttonBorder;
-    exitRef.style.borderRadius = `${parseInt(style.dialogRadius) / 2}px`;
-    exitTextRef.innerHTML = style.exitText;
-    exitTextRef.style.fontSize = style.buttonsSize;
-    exitTextRef.style.color = style.exitTextColor;
-    exitTextRef.style.fontFamily = font;
-    exitTextRef.style.fontWeight = '700';
-    changeStyleQuitListener();
-}
-
-function changeStyleQuitListener() {
-    let exitRef = document.getElementById('quitButton') as HTMLElement | HTMLStyleElement;
-    let exitTextRef = document.getElementById('quitText') as HTMLElement | HTMLStyleElement;
-    exitRef.addEventListener("mouseenter", () => {
-        exitRef.style.backgroundColor = style.exitHoverColor;
-        if (style.exitHoverTextColor) exitTextRef.style.color = style.exitHoverTextColor;
-    });
-    exitRef.addEventListener("mouseleave", () => {
-        exitRef.style.backgroundColor = style.exitColor;
-        exitTextRef.style.color = style.exitTextColor;
-    });
-    exitRef.addEventListener("click", () => {
-        closeDialog(); window.location.href = "/pages/settings.html";
-    })
-}
-
+/**
+ * changes the style of the cards
+ */
 function changeStyleCard(amount: number) {
     for (let subindex = 1; subindex <= amount; subindex++) {
         let cardRef = document.getElementById('cardNr' + subindex.toString()) as HTMLStyleElement;
@@ -250,6 +218,9 @@ function changeStyleCard(amount: number) {
     }
 }
 
+/**
+ * adds event listener to each card to show the picture if clicked
+ */
 function cardEventListener(id: string) {
     const cardRef = document.getElementById(id) as HTMLElement;
     if (cardRef) {
@@ -262,6 +233,9 @@ function cardEventListener(id: string) {
     }
 }
 
+/**
+ * stores the first and second flipped card
+ */
 function setValueCards(id: string, card: string) {
     if (pictureOne != null) {
         pictureTwo = id;
@@ -273,6 +247,9 @@ function setValueCards(id: string, card: string) {
     }
 }
 
+/**
+ * checks if the value of both stored cards is identical
+ */
 function checkChosenCards(id: string) {
     if (pictureOne != pictureTwo) {
         changePlayer();
@@ -281,11 +258,17 @@ function checkChosenCards(id: string) {
     resetChosenCards();
 }
 
+/**
+ * switches the player depending on the theme
+ */
 function changePlayer() {
     if (style == styleTheme[0]) changePlayerCv();
     else changePlayerGaDpFo();
 }
 
+/**
+ * changes the player icon
+ */
 function changePlayerCv() {
     const playerRef = document.getElementById('currentPlayer') as HTMLImageElement || HTMLStyleElement;
     if (currentPlayer == 1) {
@@ -308,6 +291,9 @@ function changePlayerGaDpFo() {
     }
 }
 
+/**
+ * flipps a card and shows the picture
+ */
 function turnCard() {
     if (cardOne && cardTwo) {
         const cardRefOne = document.getElementById(cardOne) as HTMLElement;
@@ -321,11 +307,17 @@ function turnCard() {
     }
 }
 
+/**
+ * raises the score of the current player
+ */
 function increaseScore(id: string) {
     if (currentPlayer == 1) increaseBlue(id);
     else increaseOrange(id);
 }
 
+/**
+ * raises the score of the blue player
+ */
 function increaseBlue(id: string) {
     if (cardOne && cardTwo) {
         const cardRefOne = document.getElementById(cardOne) as HTMLStyleElement;
@@ -341,6 +333,9 @@ function increaseBlue(id: string) {
     }
 }
 
+/**
+ * raises the score of the orange player
+ */
 function increaseOrange(id: string) {
     if (cardOne && cardTwo) {
         const cardRefOne = document.getElementById(cardOne) as HTMLStyleElement;
@@ -356,105 +351,12 @@ function increaseOrange(id: string) {
     }
 }
 
+/**
+ * nullifies the akkumulator for the selected cards
+ */
 function resetChosenCards() {
     pictureOne = null;
     cardOne = null;
     pictureTwo = null;
     cardTwo = null;
-}
-
-function dialogEventListener() {
-    let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
-    let propagationRef = document.getElementById('propagation') as HTMLDialogElement;
-    dialogRef.addEventListener("click", () => { closeAnimation() });
-    propagationRef.addEventListener("click", (event) => { stopPropagation(event) });
-}
-
-function openDialog(): void {
-    let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
-    dialogRef?.showModal();
-}
-
-function closeDialog(): void {
-    let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
-    dialogRef?.close();
-}
-
-function stopPropagation(event: MouseEvent): void {
-    event.stopPropagation();
-}
-
-function closeAnimation() {
-    let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
-    dialogRef.classList.add('slide_up');
-    dialogRef.addEventListener("animationend", () => {
-        dialogRef.classList.remove('slide_up');
-        closeDialog();
-    }, { once: true }
-    );
-}
-
-function checkScore() {
-    if (scoreBlue + scoreOrange == amount / 2) {
-        if (chosenPlayer == 1) checkScoreBlue();
-        else checkScoreOrange();
-    }
-}
-
-function checkScoreBlue() {
-    if (scoreBlue == scoreOrange) draw();
-    else {
-        if (scoreBlue > scoreOrange) win(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)');
-        else if (style == styleTheme[0]) lose(style.winnerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)', 'Blue', 'Orange');
-        else lose(style.playerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)');
-    }
-}
-
-function win(winner: string, text: string, winColor: string) {
-    const endscreenRef = document.getElementById('endscreen') as HTMLElement;
-    endscreenStyle(winner, text, winColor);
-    endscreenRef.classList.add('slide_down');
-}
-
-function endscreenStyle(winner: string, text: string, winColor: string) {
-    const endscreenRef = document.getElementById('endscreen') as HTMLElement | HTMLStyleElement;
-    endscreenRef.style.backgroundColor = style.bgColor;
-    endscreenRef.innerHTML = endscreenTemplate(winner);
-    const winnerRef = document.getElementById('winner') as HTMLElement;
-    winnerRef.innerHTML = endscreenTextTemplate(text);
-    const winPlayerRef = document.getElementById('winningPlayer') as HTMLStyleElement;
-    winPlayerRef.style.color = winColor;
-    const returnRef = document.getElementById('return') as HTMLButtonElement;
-    returnRef.addEventListener("click", () => {window.location.href = "/pages/settings.html"});
-}
-
-function lose(winner: string, text: string, winColor: string, nameBlue: string = '', nameOrange: string = '') {
-    const endscreenRef = document.getElementById('endscreen') as HTMLElement;
-    const gameOverRef = document.getElementById('gameOver') as HTMLElement | HTMLStyleElement;
-    if (style == styleTheme[0]) gameOverRef.innerHTML = gameOverTemplate(gameOverImageTemplate());
-    else gameOverRef.innerHTML = gameOverTemplate(gameOverTextTemplate());
-    gameOverRef.style.backgroundColor = style.bgColor;
-    const scoreRef = document.getElementById('finalScore') as HTMLElement;
-    scoreRef.innerHTML = showScoreTemplate(style.playerBlue, style.playerOrange, nameBlue, nameOrange, scoreBlue, scoreOrange);
-    endscreenStyle(winner, text, winColor);
-    gameOverRef.classList.add('slide_down');
-    setTimeout(() => { endscreenRef.classList.add('slide_down'); }, 3000);
-}
-
-function checkScoreOrange() {
-    if (scoreOrange == scoreBlue) draw();
-    else {
-        if (scoreOrange > scoreBlue) win(style.playerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)');
-        else if (style == styleTheme[0]) lose(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)', 'Blue', 'Orange');
-        else lose(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)');
-    }
-}
-
-function draw() {
-    const endscreenRef = document.getElementById('endscreen') as HTMLElement;
-    endscreenRef.innerHTML = endscreenTemplate(style.winnerDraw);
-    const winnerRef = document.getElementById('winner') as HTMLElement;
-    if (style == styleTheme[0]) winnerRef.innerHTML = endscreenImageDrawTemplate();
-    else winnerRef.innerHTML = endscreenTextDrawTemplate();
-    endscreenRef.classList.add('slide_down');
 }
