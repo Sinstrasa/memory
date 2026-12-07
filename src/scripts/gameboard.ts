@@ -3,7 +3,7 @@ import '../styles/pages/_gameboard.scss';
 import '../styles/abstract/_colors.scss';
 import { chosenTheme, chosenPlayer, chosenBoard, loadFromLocalStorage } from '../scripts/variables';
 import { styleBoard, Theme, styleTheme } from './interfaces';
-import { cardTemplate, playerScoreTemplate, currentPlayerTemplate, exitGameTemplate } from './template';
+import { cardTemplate, playerScoreTemplate, currentPlayerTemplate, exitGameTemplate, gameOverTemplate, gameOverImageTemplate, showScoreTemplate, gameOverTextTemplate, endscreenTemplate, endscreenTextDrawTemplate, endscreenImageDrawTemplate, endscreenTextTemplate } from './template';
 
 let style: Theme;
 let amount: number;
@@ -69,20 +69,10 @@ function randomNumber() {
 }
 
 function changeThemeBoard() {
-    switch (chosenTheme) {
-        case 1:
-            changeThemeCv();
-            break;
-        case 2:
-            changeThemeGa();
-            break;
-        case 3:
-            changeThemeDp();
-            break;
-        default:
-            changeThemeFo();
-            break;
-    }
+    if (style == styleTheme[0]) changeThemeCv();
+    else if (style == styleTheme[1]) changeThemeGa();
+    else if (style == styleTheme[2]) changeThemeDp();
+    else changeThemeFo();
 }
 
 function changeThemeCv() {
@@ -292,23 +282,29 @@ function checkChosenCards(id: string) {
 }
 
 function changePlayer() {
+    if (style == styleTheme[0]) changePlayerCv();
+    else changePlayerGaDpFo();
+}
+
+function changePlayerCv() {
     const playerRef = document.getElementById('currentPlayer') as HTMLImageElement || HTMLStyleElement;
-    if (style == styleTheme[0]) {
-        if (currentPlayer == 1) {
-            playerRef.src = style.playerOrange;
-            currentPlayer = 2;
-        } else {
-            playerRef.src = style.playerBlue;
-            currentPlayer = 1;
-        }
+    if (currentPlayer == 1) {
+        playerRef.src = style.playerOrange;
+        currentPlayer = 2;
     } else {
-        if (currentPlayer == 1) {
-            playerRef.style.backgroundColor = 'var(--player-orange-color)';
-            currentPlayer = 2;
-        } else {
-            playerRef.style.backgroundColor = 'var(--player-blue-color)';
-            currentPlayer = 1;
-        }
+        playerRef.src = style.playerBlue;
+        currentPlayer = 1;
+    }
+}
+
+function changePlayerGaDpFo() {
+    const playerRef = document.getElementById('currentPlayer') as HTMLImageElement || HTMLStyleElement;
+    if (currentPlayer == 1) {
+        playerRef.style.backgroundColor = 'var(--player-orange-color)';
+        currentPlayer = 2;
+    } else {
+        playerRef.style.backgroundColor = 'var(--player-blue-color)';
+        currentPlayer = 1;
     }
 }
 
@@ -326,21 +322,37 @@ function turnCard() {
 }
 
 function increaseScore(id: string) {
+    if (currentPlayer == 1) increaseBlue(id);
+    else increaseOrange(id);
+}
+
+function increaseBlue(id: string) {
     if (cardOne && cardTwo) {
         const cardRefOne = document.getElementById(cardOne) as HTMLStyleElement;
         const cardRefTwo = document.getElementById(cardTwo) as HTMLStyleElement;
         const scoreRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
-        if (currentPlayer == 1) {
-            scoreBlue++;
-            scoreRef.innerHTML = `${scoreBlue}`;
-            cardRefOne.style.border = '5px solid var(--player-blue-color)';
-            cardRefTwo.style.border = '5px solid var(--player-blue-color)';
-        } else {
-            scoreOrange++;
-            scoreRef.innerHTML = `${scoreOrange}`;
-            cardRefOne.style.border = '5px solid var(--player-orange-color)';
-            cardRefTwo.style.border = '5px solid var(--player-orange-color)';
-        }
+        scoreBlue++;
+        scoreRef.innerHTML = `${scoreBlue}`;
+        cardRefOne.style.border = '5px solid var(--player-blue-color)';
+        style == styleTheme[1] || style == styleTheme[2] ? cardRefOne.style.borderRadius = '17px' : 'none';
+        cardRefTwo.style.border = '5px solid var(--player-blue-color)';
+        style == styleTheme[1] || style == styleTheme[2] ? cardRefTwo.style.borderRadius = '17px' : 'none';
+        checkScore();
+    }
+}
+
+function increaseOrange(id: string) {
+    if (cardOne && cardTwo) {
+        const cardRefOne = document.getElementById(cardOne) as HTMLStyleElement;
+        const cardRefTwo = document.getElementById(cardTwo) as HTMLStyleElement;
+        const scoreRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
+        scoreOrange++;
+        scoreRef.innerHTML = `${scoreOrange}`;
+        cardRefOne.style.border = '5px solid var(--player-orange-color)';
+        style == styleTheme[1] || style == styleTheme[2] ? cardRefOne.style.borderRadius = '17px' : 'none';
+        cardRefTwo.style.border = '5px solid var(--player-orange-color)';
+        style == styleTheme[1] || style == styleTheme[2] ? cardRefTwo.style.borderRadius = '17px' : 'none';
+        checkScore();
     }
 }
 
@@ -383,18 +395,66 @@ function closeAnimation() {
 }
 
 function checkScore() {
-    if (chosenPlayer == 1) {
-        if (scoreBlue == scoreOrange) {}
-        else {
-            if (scoreBlue > scoreOrange) {}
-            else {}
-        }
+    if (scoreBlue + scoreOrange == amount / 2) {
+        if (chosenPlayer == 1) checkScoreBlue();
+        else checkScoreOrange();
     }
+}
+
+function checkScoreBlue() {
+    if (scoreBlue == scoreOrange) draw();
     else {
-        if (scoreBlue == scoreOrange) {}
-        else {
-            if (scoreOrange > scoreBlue) {}
-            else {}
-        }
+        if (scoreBlue > scoreOrange) win(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)');
+        else if (style == styleTheme[0]) lose(style.winnerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)', 'Blue', 'Orange');
+        else lose(style.playerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)');
     }
+}
+
+function win(winner: string, text: string, winColor: string) {
+    const endscreenRef = document.getElementById('endscreen') as HTMLElement;
+    endscreenStyle(winner, text, winColor);
+    endscreenRef.classList.add('slide_down');
+}
+
+function endscreenStyle(winner: string, text: string, winColor: string) {
+    const endscreenRef = document.getElementById('endscreen') as HTMLElement | HTMLStyleElement;
+    endscreenRef.style.backgroundColor = style.bgColor;
+    endscreenRef.innerHTML = endscreenTemplate(winner);
+    const winnerRef = document.getElementById('winner') as HTMLElement;
+    winnerRef.innerHTML = endscreenTextTemplate(text);
+    const winPlayerRef = document.getElementById('winningPlayer') as HTMLStyleElement;
+    winPlayerRef.style.color = winColor;
+    const returnRef = document.getElementById('return') as HTMLButtonElement;
+    returnRef.addEventListener("click", () => {window.location.href = "/pages/settings.html"});
+}
+
+function lose(winner: string, text: string, winColor: string, nameBlue: string = '', nameOrange: string = '') {
+    const endscreenRef = document.getElementById('endscreen') as HTMLElement;
+    const gameOverRef = document.getElementById('gameOver') as HTMLElement | HTMLStyleElement;
+    if (style == styleTheme[0]) gameOverRef.innerHTML = gameOverTemplate(gameOverImageTemplate());
+    else gameOverRef.innerHTML = gameOverTemplate(gameOverTextTemplate());
+    gameOverRef.style.backgroundColor = style.bgColor;
+    const scoreRef = document.getElementById('finalScore') as HTMLElement;
+    scoreRef.innerHTML = showScoreTemplate(style.playerBlue, style.playerOrange, nameBlue, nameOrange, scoreBlue, scoreOrange);
+    endscreenStyle(winner, text, winColor);
+    gameOverRef.classList.add('slide_down');
+    setTimeout(() => { endscreenRef.classList.add('slide_down'); }, 3000);
+}
+
+function checkScoreOrange() {
+    if (scoreOrange == scoreBlue) draw();
+    else {
+        if (scoreOrange > scoreBlue) win(style.playerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)');
+        else if (style == styleTheme[0]) lose(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)', 'Blue', 'Orange');
+        else lose(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)');
+    }
+}
+
+function draw() {
+    const endscreenRef = document.getElementById('endscreen') as HTMLElement;
+    endscreenRef.innerHTML = endscreenTemplate(style.winnerDraw);
+    const winnerRef = document.getElementById('winner') as HTMLElement;
+    if (style == styleTheme[0]) winnerRef.innerHTML = endscreenImageDrawTemplate();
+    else winnerRef.innerHTML = endscreenTextDrawTemplate();
+    endscreenRef.classList.add('slide_down');
 }

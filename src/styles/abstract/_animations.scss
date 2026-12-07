@@ -7,13 +7,13 @@
     to {content: url(/assets/images/arrow_home_big.svg);}
 }
 
-@mixin slide-down {
-    animation: slideDown 600ms ease-in-out forwards;
+@mixin slide ($time) {
+    animation: slide $time ease-in-out forwards;
 }
 
-@keyframes slideDown {
-    from {transform: translateY(-100vh);}
-    to {transform: translateY(0vh);}
+@keyframes slide {
+    from {transform: translateY(var(--start));}
+    to {transform: translateY(var(--end));}
 }
 
 @mixin slide-up {

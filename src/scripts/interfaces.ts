@@ -105,7 +105,6 @@ export interface Cards {
     pictures: [string, number][];
     width: string;
     height: string;
-    // cardShadow?: string;
 }
 
 export interface Dialog {
@@ -141,6 +140,9 @@ export interface Theme extends Cards, Dialog {
     buttonColor: string;
     buttonBorderColor?: string;
     exitImage: string;
+    winnerBlue: string;
+    winnerOrange: string;
+    winnerDraw: string;
 }
 
 export let styleTheme: Theme[] = [
@@ -158,6 +160,9 @@ export let styleTheme: Theme[] = [
         buttonColor: 'var(--cv-color-button-bg)',
         buttonBorderColor: 'var(--cv-color-border)',
         exitImage: '/assets/themes/all_themes/exit.svg',
+        winnerBlue: '/assets/themes/all_themes/player_blue.svg',
+        winnerOrange: '/assets/themes/all_themes/player_orange.svg',
+        winnerDraw: '/assets/themes/code_vibe_theme/draw.svg',
         cardCover: '/assets/themes/code_vibe_theme/card_cover.png',
         cardBg: 'var(--cv-color-card-bg)',
         pictures: [
@@ -210,6 +215,9 @@ export let styleTheme: Theme[] = [
         buttonColor: 'var(--ga-color-button)',
         buttonBorderColor: 'var(--ga-color-border)',
         exitImage: '/assets/themes/all_themes/exit.svg',
+        winnerBlue: '/assets/themes/game_theme/winner.png',
+        winnerOrange: '/assets/themes/game_theme/winner.png',
+        winnerDraw: '/assets/themes/game_theme/draw.svg',
         cardCover: '/assets/themes/game_theme/card_cover.png',
         cardBg: 'var(--ga-color-card-bg)',
         cardRadius: '12px',
@@ -263,6 +271,9 @@ export let styleTheme: Theme[] = [
         headerColor: 'var(--dp-color-header)',
         buttonColor: 'var(--dp-color-bg)',
         exitImage: '/assets/themes/da_project_theme/exit.svg',
+        winnerBlue: '/assets/themes/da_project_theme/winner_blue.svg',
+        winnerOrange: '/assets/themes/da_project_theme/winner_orange.svg',
+        winnerDraw: '/assets/themes/da_project_theme/draw.svg',
         cardCover: '/assets/themes/da_project_theme/card_cover.png',
         cardBg: 'var(--dp-color-card-bg)',
         cardRadius: '13px',
@@ -317,6 +328,9 @@ export let styleTheme: Theme[] = [
         buttonColor: 'var(--home-color-text)',
         buttonBorderColor: 'var(--fo-color-border)',
         exitImage: '/assets/themes/food_theme/exit.svg',
+        winnerBlue: '/assets/themes/all_themes/player_orange.svg',
+        winnerOrange: '/assets/themes/all_themes/player_orange.svg',
+        winnerDraw: '/assets/themes/food_theme/draw.svg',
         cardCover: '/assets/themes/food_theme/card_cover.png',
         cardBg: 'var(--fo-color-card-bg)',
         pictures: [
