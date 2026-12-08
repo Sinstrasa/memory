@@ -113,7 +113,7 @@ export interface Dialog {
     buttonsPadding: string;
     buttonsSize: string;
     buttonBorder: string;
-    // buttonShadow: string;
+    buttonShadow: string;
     backText: string;
     backTextColor: string;
     backColor: string;
@@ -143,6 +143,9 @@ export interface Theme extends Cards, Dialog {
     winnerBlue: string;
     winnerOrange: string;
     winnerDraw: string;
+    winnerBg: string;
+    winnerText?: string;
+    winnerTitle: string;
 }
 
 export let styleTheme: Theme[] = [
@@ -159,10 +162,13 @@ export let styleTheme: Theme[] = [
         scoreBoardBg: 'var(--cv-color-button-bg)',
         buttonColor: 'var(--cv-color-button-bg)',
         buttonBorderColor: 'var(--cv-color-border)',
+        buttonShadow: '4px 4px 6px 0px colors.$cv-color-border',
         exitImage: '/assets/themes/all_themes/exit.svg',
         winnerBlue: '/assets/themes/all_themes/player_blue.svg',
         winnerOrange: '/assets/themes/all_themes/player_orange.svg',
         winnerDraw: '/assets/themes/code_vibe_theme/draw.svg',
+        winnerBg: 'var(--home-color-bg)',
+        winnerTitle: 'var(--cv-color-border)',
         cardCover: '/assets/themes/code_vibe_theme/card_cover.png',
         cardBg: 'var(--cv-color-card-bg)',
         pictures: [
@@ -205,7 +211,7 @@ export let styleTheme: Theme[] = [
         height: '120px',
         playerBlue: '/assets/themes/all_themes/player_blue.svg',
         playerOrange: '/assets/themes/all_themes/player_orange.svg',
-        bgColor: "var(--ga-color-bg)",
+        bgColor: 'var(--ga-color-bg)',
         textColor: 'var(--home-color-text)',
         fontFamily: 'Orbitron',
         fontWeight: '700',
@@ -213,11 +219,14 @@ export let styleTheme: Theme[] = [
         scoreBoardBg: 'var(--home-color-text)',
         headerColor: 'var(--ga-color-header)',
         buttonColor: 'var(--ga-color-button)',
+        buttonShadow: 'var(--shadow)',
         buttonBorderColor: 'var(--ga-color-border)',
         exitImage: '/assets/themes/all_themes/exit.svg',
         winnerBlue: '/assets/themes/game_theme/winner.png',
         winnerOrange: '/assets/themes/game_theme/winner.png',
         winnerDraw: '/assets/themes/game_theme/draw.svg',
+        winnerBg: 'var(--ga-color-bg)',
+        winnerTitle: 'var(--ga-color-button-back)',
         cardCover: '/assets/themes/game_theme/card_cover.png',
         cardBg: 'var(--ga-color-card-bg)',
         cardRadius: '12px',
@@ -270,10 +279,14 @@ export let styleTheme: Theme[] = [
         scoreBoardBg: 'var(--home-color-text)',
         headerColor: 'var(--dp-color-header)',
         buttonColor: 'var(--dp-color-bg)',
+        buttonShadow: 'var(--shadow)',
         exitImage: '/assets/themes/da_project_theme/exit.svg',
         winnerBlue: '/assets/themes/da_project_theme/winner_blue.svg',
         winnerOrange: '/assets/themes/da_project_theme/winner_orange.svg',
         winnerDraw: '/assets/themes/da_project_theme/draw.svg',
+        winnerBg: 'var(--dp-color-text)',
+        winnerText: 'var(--home-color-text)',
+        winnerTitle: 'var(--dp-color-button-exit-dark)',
         cardCover: '/assets/themes/da_project_theme/card_cover.png',
         cardBg: 'var(--dp-color-card-bg)',
         cardRadius: '13px',
@@ -327,10 +340,14 @@ export let styleTheme: Theme[] = [
         headerColor: 'var(--fo-color-header)',
         buttonColor: 'var(--home-color-text)',
         buttonBorderColor: 'var(--fo-color-border)',
+        buttonShadow: 'var(--shadow)',
         exitImage: '/assets/themes/food_theme/exit.svg',
-        winnerBlue: '/assets/themes/all_themes/player_orange.svg',
+        winnerBlue: '/assets/themes/all_themes/player_blue.svg',
         winnerOrange: '/assets/themes/all_themes/player_orange.svg',
         winnerDraw: '/assets/themes/food_theme/draw.svg',
+        winnerBg: 'var(--home-color-text)',
+        winnerText: 'var(--fo-color-text)',
+        winnerTitle: 'var(--fo-color-border)',
         cardCover: '/assets/themes/food_theme/card_cover.png',
         cardBg: 'var(--fo-color-card-bg)',
         pictures: [

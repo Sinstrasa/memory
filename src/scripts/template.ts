@@ -24,8 +24,8 @@ export function cardTemplate(cover: string, face: string, amount: number, index:
       </button>`;
 }
 
-export function playerScoreTemplate(imageBlue: string, imageOrange: string, playerBlue: string = '', playerOrange: string = '', scoreBlue: number, scoreOrange: number) {
-  return `<section class="player" id="scoreBoard">
+export function playerScoreTemplate(imageBlue: string, imageOrange: string, playerBlue: string = '', playerOrange: string = '', scoreBlue: number, scoreOrange: number, addon: string = '') {
+  return `<section class="player" id="scoreBoard${addon}">
         <div class="player__blue" id="bluePlayer">
           <img
             src="${imageBlue}"
@@ -58,29 +58,21 @@ export function exitGameTemplate(imageExit: string) {
           <img
             src="${imageExit}"
             alt="Exit Icon"/>
-          <p id="exitGameText">Exit game</p>
+          <p id="exitButtonText">Exit game</p>
         </button>
       </section>`;
 }
 
-export function gameOverTemplate(gameOverSign: string) {
+export function gameOverTemplate() {
   return `<section class="game_over__content">
-        ${gameOverSign}
+        <p class="game_over__title" id="gameOverTitle">Game Over</p>
         <div class="final_score" id="finalScore"></div>
       </section>`;
 }
 
-export function gameOverTextTemplate() {
-  return `<p class="game_over__title", id="gameOverTitle">Game Over</p>`;
-}
-
-export function gameOverImageTemplate() {
-  return `<img src="/assets/themes/code_vibe_theme/game_over_text.png" alt="Game Over Image">`;
-}
-
 export function showScoreTemplate(imageBlue: string, imageOrange: string, playerBlue: string = '', playerOrange: string = '', scoreBlue: number, scoreOrange: number) {
   return `<p>Final Score</p>
-        ${playerScoreTemplate(imageBlue, imageOrange, playerBlue, playerOrange, scoreBlue, scoreOrange)}`;
+        ${playerScoreTemplate(imageBlue, imageOrange, playerBlue, playerOrange, scoreBlue, scoreOrange, 'GameOver')}`;
 }
 
 export function endscreenTemplate(playerIcon: string) {
@@ -89,22 +81,17 @@ export function endscreenTemplate(playerIcon: string) {
         </div>
         <img id="winnerIcon" src="${playerIcon}" alt="Winner Icon">
         <button class="exit_button" id="return">
-          <p id="returnButtonText">Back to Start</p>
+          <p id="returnText">Back to Start</p>
         </button>
       </section>`;
 }
 
 export function endscreenTextTemplate(playerColor: string) {
-  return `<p class="winner__intro">The winner is</p>
+  return `<p class="winner__intro" id="winnerText">The winner is</p>
         <p class="winner__player" id="winningPlayer">${playerColor}</p>`;
 }
 
 export function endscreenTextDrawTemplate() {
-  return `<p class="winner__intro">It's a</p>
-        <p>DRAW</p>`;
-}
-
-export function endscreenImageDrawTemplate() {
-  return `<p class="winner__intro">It's a</p>
-        <img src="/assets/themes/code_vibe_theme/draw_text.png" alt="Draw Text">`;
+  return `<p class="winner__intro" id="winnerIntro">It's a</p>
+        <p id="draw" >DRAW</p>`;
 }

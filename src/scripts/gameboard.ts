@@ -105,6 +105,7 @@ function changeThemeCv() {
     changeStyleScore();
     changeStylePlayer();
     changeStyleExit();
+    changeStyleExitEventListener();
     changeStyleDialog();
 }
 
@@ -114,6 +115,7 @@ function changeThemeGa() {
     changeStyleScore();
     changeStylePlayer();
     changeStyleExit();
+    changeStyleExitEventListener();
     changeStyleDialog();
 }
 
@@ -123,6 +125,7 @@ function changeThemeDp() {
     changeStyleScore();
     changeStylePlayer();
     changeStyleExit();
+    changeStyleExitEventListener();
     changeStyleDialog();
 }
 
@@ -131,7 +134,8 @@ function changeThemeFo() {
     changeStyleBoard();
     changeStyleScore(style.scoreFont);
     changeStylePlayer();
-    changeStyleExit(style.scoreFont, style.buttonBorderColor);
+    changeStyleExit('exitButton', style.scoreFont, style.buttonBorderColor);
+    changeStyleExitEventListener();
     changeStyleDialog(style.scoreFont, '600');
 }
 
@@ -164,8 +168,8 @@ function changeStyleBoard() {
 /**
  * changes the style of the scoreboard in the header
  */
-function changeStyleScore(font: string = style.fontFamily) {
-    let scoreRef = document.getElementById('scoreBoard') as HTMLStyleElement;
+export function changeStyleScore(font: string = style.fontFamily, id: string = 'scoreBoard') {
+    let scoreRef = document.getElementById(id) as HTMLStyleElement;
     let blueRef = document.getElementById('scoreBlue') as HTMLStyleElement;
     let orangeRef = document.getElementById('scoreOrange') as HTMLStyleElement;
     scoreRef.style.backgroundColor = style.scoreBoardBg;
@@ -192,15 +196,20 @@ function changeStylePlayer() {
 /**
  * changes the style of the exit button
  */
-function changeStyleExit(font: string = style.fontFamily, color: string = style.textColor) {
-    let exitRef = document.getElementById('exitButton') as HTMLElement | HTMLStyleElement;
-    let exitTextRef = document.getElementById('exitGameText') as HTMLStyleElement;
+export function changeStyleExit(id: string = 'exitButton', font: string = style.fontFamily, color: string = style.textColor) {
+    let exitRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
+    let exitTextRef = document.getElementById(id + 'Text') as HTMLStyleElement;
     if (style.buttonBorderColor) exitRef.style.border = `3px solid ${style.buttonBorderColor}`;
     else exitRef.style.border = 'none';
     exitRef.style.borderRadius = style.scoreRadius;
     exitRef.style.backgroundColor = style.buttonColor;
     exitTextRef.style.fontFamily = font;
     exitTextRef.style.color = color;
+    exitTextRef.style.fontWeight = '700';
+}
+
+function changeStyleExitEventListener(id: string = 'exitButton') {
+    let exitRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
     exitRef.addEventListener("click", () => { openDialog() });
 }
 
@@ -270,7 +279,7 @@ function changePlayer() {
  * changes the player icon
  */
 function changePlayerCv() {
-    const playerRef = document.getElementById('currentPlayer') as HTMLImageElement || HTMLStyleElement;
+    const playerRef = document.getElementById('currentPlayer') as HTMLImageElement;
     if (currentPlayer == 1) {
         playerRef.src = style.playerOrange;
         currentPlayer = 2;
@@ -281,7 +290,7 @@ function changePlayerCv() {
 }
 
 function changePlayerGaDpFo() {
-    const playerRef = document.getElementById('currentPlayer') as HTMLImageElement || HTMLStyleElement;
+    const playerRef = document.getElementById('currentPlayer') as HTMLImageElement | HTMLStyleElement;
     if (currentPlayer == 1) {
         playerRef.style.backgroundColor = 'var(--player-orange-color)';
         currentPlayer = 2;
