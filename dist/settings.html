@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory</title>
+    <link
+      rel="shortcut icon"
+      href="/assets/images/board_size.svg"
+      type="image/x-icon"
+    />
+    <script type="module" crossorigin src="/assets/settings-BeOWvmvZ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/main-hAwbZJPE.js">
+    <link rel="modulepreload" crossorigin href="/assets/variables-DXx5FEsO.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-BeL6K7Uv.css">
+    <link rel="stylesheet" crossorigin href="/assets/variables-CQN3ZAW4.css">
+    <link rel="stylesheet" crossorigin href="/assets/settings-CWOow-Zb.css">
+  </head>
+  <body>
+    <main>
+      <article class="settings">
+        <header>
+          <h1>Settings</h1>
+          <img src="/assets/images/underline.svg" alt="Underline for Header" />
+        </header>
+        <section>
+          <div class="option_introduction">
+            <img src="/assets/images/game_theme.svg" alt="Game Theme Image" />
+            <h2>Game themes</h2>
+          </div>
+          <div>
+            <ul class="options" id="optionTheme"></ul>
+          </div>
+        </section>
+        <section>
+          <div class="option_introduction">
+            <img src="/assets/images/player.svg" alt="Player Image" />
+            <h2>Choose Player</h2>
+          </div>
+          <ul class="options" id="optionPlayer"></ul>
+        </section>
+        <section>
+          <div class="option_introduction">
+            <img src="/assets/images/board_size.svg" alt="Board Size Image" />
+            <h2>Board size</h2>
+          </div>
+          <ul class="options" id="optionBoard"></ul>
+        </section>
+      </article>
+      <article class="overview">
+        <img
+          id="preview"
+          src="/assets/themes/code_vibe_theme/code_vibe_preview.png"
+          alt="Preview For Themes"
+        />
+        <footer>
+          <p id="selectedTheme">Theme</p>
+          <img src="/assets/images/backslash.svg" alt="Separator" />
+          <p id="selectedPlayer">Player</p>
+          <img src="/assets/images/backslash.svg" alt="Separator" />
+          <p id="selectedBoard">Board Size</p>
+          <button type="button" class="start_game" id="startButton" disabled>
+            <img
+              class="play_icon"
+              src="/assets/images/play.svg"
+              alt="Play Button"
+            />
+            <p>Start</p>
+          </button>
+        </footer>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,1 @@
+import{n as e}from"./main-hAwbZJPE.js";e((()=>{e();function e(){t()}function t(){document.getElementById(`playButton`).addEventListener(`click`,()=>{window.location.href=`/settings.html`})}}))();

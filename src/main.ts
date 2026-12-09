@@ -14,5 +14,5 @@ function initialise() {
  */
 function toSettings() {
     let playRef = document.getElementById('playButton') as HTMLElement;
-    playRef.addEventListener("click", () => { window.location.href = "/pages/settings.html"; });
+    playRef.addEventListener("click", () => { window.location.href = "/settings.html"; });
 }

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Memory</title>
+    <link
+      rel="shortcut icon"
+      href="/assets/images/board_size.svg"
+      type="image/x-icon"/>
+    <script type="module" crossorigin src="/assets/gameboard-BFD9jrvQ.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/main-hAwbZJPE.js">
+    <link rel="modulepreload" crossorigin href="/assets/variables-DXx5FEsO.js">
+    <link rel="stylesheet" crossorigin href="/assets/main-BeL6K7Uv.css">
+    <link rel="stylesheet" crossorigin href="/assets/variables-CQN3ZAW4.css">
+    <link rel="stylesheet" crossorigin href="/assets/gameboard--upbDOW4.css">
+  </head>
+  <body>
+    <header id="header"></header>
+    <main id="board"></main>
+    <dialog id="dialog">
+      <article class="dialog_style" id="propagation">
+        <section class="question">
+          <p id="question">Are you sure you want to quit the game?</p>
+        </section>
+        <section class="selection">
+          <button class="back" id="backButton">
+            <p class="back__text" id="backText"></p>
+          </button>
+          <button class="exit" id="quitButton">
+            <p class="exit__text" id="quitText"></p>
+          </button>
+        </section>
+      </article>
+    </dialog>
+    <article class="game_over" id="gameOver"></article>
+    <article class="endscreen" id="endscreen"></article>
+  </body>
+</html>

@@ -170,5 +170,5 @@ function enableButton() {
  */
 function toGameboard() {
     let playRef = document.getElementById('startButton') as HTMLElement;
-    playRef.addEventListener("click", () => { window.location.href = "/pages/gameboard.html"; });
+    playRef.addEventListener("click", () => { window.location.href = "/gameboard.html"; });
 }

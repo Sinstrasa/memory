@@ -136,5 +136,5 @@ function getElement<T extends HTMLElement = HTMLElement>(id: string): T {
  */
 function addReturnListener() {
     getElement<HTMLButtonElement>('return')
-        .addEventListener("click", () => { window.location.href = "/pages/settings.html" });
+        .addEventListener("click", () => { window.location.href = "/settings.html" });
 }
