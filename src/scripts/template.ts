@@ -55,7 +55,7 @@ export function currentPlayerTemplate(imagePlayer: string = '/assets/themes/all_
 export function exitGameTemplate(imageExit: string) {
   return `<section>
         <button class="exit_button" id="exitButton">
-          <img
+          <img id="exitImage"
             src="${imageExit}"
             alt="Exit Icon"/>
           <p id="exitButtonText">Exit game</p>

@@ -113,7 +113,6 @@ export interface Dialog {
     buttonsPadding: string;
     buttonsSize: string;
     buttonBorder: string;
-    buttonShadow: string;
     backText: string;
     backTextColor: string;
     backColor: string;
@@ -162,7 +161,6 @@ export let styleTheme: Theme[] = [
         scoreBoardBg: 'var(--cv-color-button-bg)',
         buttonColor: 'var(--cv-color-button-bg)',
         buttonBorderColor: 'var(--cv-color-border)',
-        buttonShadow: '4px 4px 6px 0px colors.$cv-color-border',
         exitImage: '/assets/themes/all_themes/exit.svg',
         winnerBlue: '/assets/themes/all_themes/player_blue.svg',
         winnerOrange: '/assets/themes/all_themes/player_orange.svg',
@@ -219,7 +217,6 @@ export let styleTheme: Theme[] = [
         scoreBoardBg: 'var(--home-color-text)',
         headerColor: 'var(--ga-color-header)',
         buttonColor: 'var(--ga-color-button)',
-        buttonShadow: 'var(--shadow)',
         buttonBorderColor: 'var(--ga-color-border)',
         exitImage: '/assets/themes/all_themes/exit.svg',
         winnerBlue: '/assets/themes/game_theme/winner.png',
@@ -279,7 +276,6 @@ export let styleTheme: Theme[] = [
         scoreBoardBg: 'var(--home-color-text)',
         headerColor: 'var(--dp-color-header)',
         buttonColor: 'var(--dp-color-bg)',
-        buttonShadow: 'var(--shadow)',
         exitImage: '/assets/themes/da_project_theme/exit.svg',
         winnerBlue: '/assets/themes/da_project_theme/winner_blue.svg',
         winnerOrange: '/assets/themes/da_project_theme/winner_orange.svg',
@@ -340,7 +336,6 @@ export let styleTheme: Theme[] = [
         headerColor: 'var(--fo-color-header)',
         buttonColor: 'var(--home-color-text)',
         buttonBorderColor: 'var(--fo-color-border)',
-        buttonShadow: 'var(--shadow)',
         exitImage: '/assets/themes/food_theme/exit.svg',
         winnerBlue: '/assets/themes/all_themes/player_blue.svg',
         winnerOrange: '/assets/themes/all_themes/player_orange.svg',

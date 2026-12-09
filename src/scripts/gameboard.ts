@@ -203,14 +203,45 @@ export function changeStyleExit(id: string = 'exitButton', font: string = style.
     else exitRef.style.border = 'none';
     exitRef.style.borderRadius = style.scoreRadius;
     exitRef.style.backgroundColor = style.buttonColor;
+    style == styleTheme[0] ? exitRef.classList.add('cv') : exitRef.classList.add('other_theme');
     exitTextRef.style.fontFamily = font;
     exitTextRef.style.color = color;
     exitTextRef.style.fontWeight = '700';
 }
-
+/**
+ * changes the style of the exit button if the user hovers over it
+ */
 function changeStyleExitEventListener(id: string = 'exitButton') {
     let exitRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
+    let exitImageRef = document.getElementById('exitImage') as HTMLImageElement;
     exitRef.addEventListener("click", () => { openDialog() });
+    if (style == styleTheme[1]) {
+        exitRef.addEventListener("mouseenter", () => {
+            exitImageRef.src = '/assets/themes/game_theme/exit.svg';
+        });
+        exitRef.addEventListener("mouseleave", () => {
+            exitImageRef.src = '/assets/themes/all_themes/exit.svg';
+        });
+    }
+    changeStyleExitHoverEventListener(id);
+}
+
+function changeStyleExitHoverEventListener(id: string = 'exitButton') {
+    let exitRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
+    let exitImageRef = document.getElementById('exitImage') as HTMLImageElement;
+    let exitTextRef = document.getElementById('exitButtonText') as HTMLStyleElement;
+    if (style == styleTheme[2] || style == styleTheme[3]) {
+        exitRef.addEventListener("mouseenter", () => {
+            exitRef.style.backgroundColor = style.backHoverColor;
+            exitTextRef.style.color = style.backHoverTextColor || style.backTextColor;
+            exitImageRef.src = '/assets/themes/all_themes/exit.svg';
+        });
+        exitRef.addEventListener("mouseleave", () => {
+            exitRef.style.backgroundColor = style.buttonColor;
+            exitTextRef.style.color = style.buttonBorderColor || style.textColor;
+            exitImageRef.src = style.exitImage;
+        });
+    }
 }
 
 /**
