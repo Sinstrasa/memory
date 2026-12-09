@@ -23,8 +23,6 @@ h1 {
 
 main {
     @include mixins.center-content();
-    justify-content: space-between;
-    padding: 0px 35px 0px 170px;
     gap: 260px;
     width: 100%
 }
@@ -74,11 +72,18 @@ ul {
 li {
     @include mixins.center-content();
     gap: 10px;
+    position: relative;
     padding: 10px 0px;
+    padding-right: 24px;
 
     >input {
         width: 20px;
         height: 20px;
+    }
+
+    >img {
+        position: absolute;
+        right: -50px;
     }
 }
 
