@@ -81,12 +81,19 @@ function styleGameOver(gameOverRef: HTMLElement, titleRef: HTMLElement) {
  * styles the endscreen, fitting to the fourth theme
  */
 function endscreenStyleFood() {
+    changeStyleExit('return', style.scoreFont, style.buttonBorderColor);
+    const returnRef = getElement<HTMLStyleElement>('return');
+    const returnTextRef = getElement<HTMLStyleElement>('returnText');
+    const winningPlayerRef = getElement<HTMLStyleElement>('winningPlayer');
     const iconRef = getElement<HTMLElement>('winnerIcon');
     const winnerTextRef = document.querySelector<HTMLElement>('#winnerText, .winner__intro');
+    returnRef.style.backgroundColor = style.backHoverColor;
+    returnTextRef.style.color = style.backTextColor;
+    winningPlayerRef.style.color = style.dialogText;
+    winningPlayerRef.style.fontFamily = style.fontFamily;
     iconRef.style.padding = '24px 30px';
     iconRef.style.backgroundColor = style.cardBg;
     if (winnerTextRef) winnerTextRef.style.color = style.winnerText ?? style.exitColor;
-    changeStyleExit('return', style.scoreFont, style.buttonBorderColor);
 }
 
 /**
