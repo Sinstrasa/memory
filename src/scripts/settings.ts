@@ -2,11 +2,12 @@ import '../main.scss';
 import '../styles/pages/_settings.scss';
 import { optionTemplate, selectedOptionTemplate } from './template';
 import { settingsTheme, settingsPlayer, settingsBoard } from './interfaces';
-import { saveToLocalStorage } from '../scripts/variables';
+import { chosenTheme, saveToLocalStorage } from '../scripts/variables';
 
-let chosenTheme : boolean | null = null;
-let chosenPlayer : boolean | null = null;
-let chosenBoard : boolean | null = null;
+let akkumulator: number = chosenTheme;
+let booleanTheme : boolean | null = null;
+let booleanPlayer : boolean | null = null;
+let booleanBoard : boolean | null = null;
 
 initialise();
 
@@ -18,7 +19,7 @@ function initialise() {
     selectTheme();
     selectPlayer();
     selectBoard();
-    checkSelectedOption('gameThemes', 1, settingsTheme[0].name);
+    selectGameTheme(settingsTheme[0].index);
     toGameboard();
 }
 
@@ -65,6 +66,8 @@ function selectTheme() {
     for (let subindex: number = 1; subindex <= settingsTheme.length; subindex++) {
         const optionRef = document.getElementById('gameThemes' + subindex) as HTMLElement;
         optionRef.addEventListener("click", () => selectGameTheme(settingsTheme[subindex - 1].index));
+        optionRef.addEventListener("mouseenter", () => previewGameTheme(settingsTheme[subindex - 1].index));
+        optionRef.addEventListener("mouseleave", () => selectGameTheme(settingsTheme[akkumulator - 1].index));
     }
 }
 
@@ -87,7 +90,7 @@ function selectBoard() {
  */
 function selectBoardSize(option: number) {
     saveToLocalStorage(3, option);
-    chosenBoard = true;
+    booleanBoard = true;
     loadBoardTemplate();
     selectBoard();
     checkSelectedOption('boardSize', option, settingsBoard[option - 1].name);
@@ -108,7 +111,7 @@ function changeHtmlBoard(option: number) {
  */
 function selectPlayerColor(option: number) {
     saveToLocalStorage(2, option);
-    chosenPlayer = true;
+    booleanPlayer = true;
     loadPlayerTemplate();
     selectPlayer();
     checkSelectedOption('playerColor', option, settingsPlayer[option - 1].name);
@@ -129,12 +132,22 @@ function changeHtmlPlayer(option: number) {
  */
 function selectGameTheme(option: number) {
     saveToLocalStorage(1, option);
-    chosenTheme = true;
+    booleanTheme = true;
+    akkumulator = option;
     loadThemeTemplate();
     selectTheme();
     checkSelectedOption('gameThemes', option, settingsTheme[option - 1].name);
     changeHtmlTheme(option);
     enableButton();
+}
+
+/**
+ * shows a preview of the theme if the player hovers over the option
+ */
+function previewGameTheme(option: number) {
+    selectTheme();
+    changeHtmlTheme(option);
+    checkSelectedOption('gameThemes', option, settingsTheme[option - 1].name);
 }
 
 /**
@@ -162,7 +175,7 @@ function checkSelectedOption(id: string, index: number, input: string) {
  */
 function enableButton() {
     const buttonRef = document.getElementById('startButton') as HTMLStyleElement;
-    if (chosenTheme && chosenPlayer && chosenBoard) buttonRef.disabled = false;
+    if (booleanTheme && booleanPlayer && booleanBoard) buttonRef.disabled = false;
 }
 
 /**
@@ -170,5 +183,5 @@ function enableButton() {
  */
 function toGameboard() {
     let playRef = document.getElementById('startButton') as HTMLElement;
-    playRef.addEventListener("click", () => { window.location.href = "/gameboard.html"; });
+    playRef.addEventListener("click", () => { window.location.href = "./gameboard.html"; });
 }

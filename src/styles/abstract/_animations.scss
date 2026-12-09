@@ -3,8 +3,8 @@
 }
 
 @keyframes bigArrow {
-    from {content: url(/assets/images/arrow_home_small.svg);}
-    to {content: url(/assets/images/arrow_home_big.svg);}
+    from {content: url(./assets/images/arrow_home_small.svg);}
+    to {content: url(./assets/images/arrow_home_big.svg);}
 }
 
 @mixin slide ($time) {

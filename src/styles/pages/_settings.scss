@@ -33,6 +33,11 @@ main {
     gap: 54px;
 }
 
+fieldset {
+    border: none;
+    padding: 0px;
+}
+
 section {
     align-items: start;
     flex-direction: column;
@@ -75,6 +80,7 @@ li {
     position: relative;
     padding: 10px 0px;
     padding-right: 24px;
+    cursor: pointer;
 
     >input {
         width: 20px;
@@ -85,6 +91,10 @@ li {
         position: absolute;
         right: -50px;
     }
+}
+
+.radio_button {
+    accent-color: black;
 }
 
 .selected_option {
@@ -99,8 +109,9 @@ li {
 
 footer {
     @include mixins.center-content();
-    gap: 16px;
+    justify-content: space-between;
     padding: 15px;
+    width: 100%;
     background-color: colors.$setting-color-button;
 }
 

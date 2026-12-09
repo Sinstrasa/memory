@@ -126,6 +126,6 @@ export function changeStyleQuitListener() {
         exitTextRef.style.color = style.exitTextColor;
     });
     exitRef.addEventListener("click", () => {
-        closeDialog(); window.location.href = "/settings.html";
+        closeDialog(); window.location.href = "./settings.html";
     })
 }

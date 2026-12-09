@@ -1,33 +1,38 @@
 import { scoreBlue, scoreOrange, amount, style, changeStyleScore, changeStyleExit } from "./gameboard";
 import { styleTheme } from "./interfaces";
-import { chosenPlayer } from "./variables";
 import { endscreenTemplate, endscreenTextTemplate, endscreenTextDrawTemplate, gameOverTemplate, showScoreTemplate } from "./template";
 
 /**
- * checks if all cards have been revealed and if the player is blue or orange
+ * checks if all cards have been revealed
  */
 export function checkScore() {
     if (scoreBlue + scoreOrange !== amount / 2) return;
-    chosenPlayer === 1 ? checkScoreBlue() : checkScoreOrange();
-}
-
-/**
- * checks if the score reveals a draw or a win or a loss for blue 
- */
-function checkScoreBlue() {
-    if (scoreBlue == scoreOrange) draw();
-    else if (scoreBlue > scoreOrange) win(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)');
-    else style === styleTheme[0]
-        ? lose(style.winnerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)', 'Blue', 'Orange')
-        : lose(style.winnerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)');
+    else if (scoreBlue == scoreOrange) draw();
+    else if (scoreBlue > scoreOrange) {
+        if (style == styleTheme[0]) win(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)', 'Blue', 'Orange');
+        else win(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)');
+    
+    } else {
+        if (style == styleTheme[0]) win(style.winnerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)', 'Blue', 'Orange');
+        else win(style.winnerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)');
+    }
 }
 
 /**
  * gives an animation to the endscreen once it has been styled
  */
-function win(winner: string, text: string, winColor: string) {
+function win(winner: string, text: string, winColor: string, nameBlue: string = '', nameOrange: string = '') {
+    const endscreenRef = getElement('endscreen');
+    const gameOverRef = getElement('gameOver');
+    gameOverRef.innerHTML = gameOverTemplate();
+    const gameOverTitleRef = getElement<HTMLElement>('gameOverTitle');
+    gameOverTitleRef.style.fontFamily = style.fontFamily;
+    gameOverTitleRef.style.fontWeight = style.fontWeight;
+    getElement('finalScore').innerHTML = showScoreTemplate(style.playerBlue, style.playerOrange, nameBlue, nameOrange, scoreBlue, scoreOrange);
     endscreenStyle(winner, text, winColor);
-    getElement('endscreen').classList.add('slide_down');
+    styleGameOver(gameOverRef, gameOverTitleRef);
+    gameOverRef.classList.add('slide_down');
+    setTimeout(() => { endscreenRef.classList.add('slide_down'); }, 3000);
 }
 
 /**
@@ -46,23 +51,6 @@ function endscreenStyle(winner: string, text: string, winColor: string) {
 }
 
 /**
- * styles the game over screen, slides it down and slides the endscreen down aswell
- */
-function lose(winner: string, text: string, winColor: string, nameBlue: string = '', nameOrange: string = '') {
-    const endscreenRef = getElement('endscreen');
-    const gameOverRef = getElement('gameOver');
-    gameOverRef.innerHTML = gameOverTemplate();
-    const gameOverTitleRef = getElement<HTMLElement>('gameOverTitle');
-    gameOverTitleRef.style.fontFamily = style.fontFamily;
-    gameOverTitleRef.style.fontWeight = style.fontWeight;
-    getElement('finalScore').innerHTML = showScoreTemplate(style.playerBlue, style.playerOrange, nameBlue, nameOrange, scoreBlue, scoreOrange);
-    endscreenStyle(winner, text, winColor);
-    styleGameOver(gameOverRef, gameOverTitleRef);
-    gameOverRef.classList.add('slide_down');
-    setTimeout(() => { endscreenRef.classList.add('slide_down'); }, 3000);
-}
-
-/**
  * fits the style of the game over screen depending on the selected style
  */
 function styleGameOver(gameOverRef: HTMLElement, titleRef: HTMLElement) {
@@ -71,6 +59,10 @@ function styleGameOver(gameOverRef: HTMLElement, titleRef: HTMLElement) {
         titleRef.style.color = style.bgColor;
         changeStyleScore(style.scoreFont, 'scoreBoardGameOver');
         return;
+    }
+    if (style != styleTheme[0]) {
+        const confettiRef = document.getElementById('confetti') as HTMLStyleElement;
+        confettiRef.style.display = 'none';
     }
     gameOverRef.style.backgroundColor = style.winnerBg;
     titleRef.style.color = style.winnerTitle;
@@ -94,17 +86,6 @@ function endscreenStyleFood() {
     iconRef.style.padding = '24px 30px';
     iconRef.style.backgroundColor = style.cardBg;
     if (winnerTextRef) winnerTextRef.style.color = style.winnerText ?? style.exitColor;
-}
-
-/**
- * checks if the score reveals a draw or a win or a loss for orange
- */
-function checkScoreOrange() {
-    if (scoreOrange == scoreBlue) draw();
-    else if (scoreOrange > scoreBlue) win(style.winnerOrange, 'ORANGE PLAYER', 'var(--player-orange-color)');
-    else style == styleTheme[0]
-        ? lose(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)', 'Blue', 'Orange')
-        : lose(style.winnerBlue, 'BLUE PLAYER', 'var(--player-blue-color)');
 }
 
 /**
@@ -136,5 +117,5 @@ function getElement<T extends HTMLElement = HTMLElement>(id: string): T {
  */
 function addReturnListener() {
     getElement<HTMLButtonElement>('return')
-        .addEventListener("click", () => { window.location.href = "/settings.html" });
+        .addEventListener("click", () => { window.location.href = "./settings.html" });
 }

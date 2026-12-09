@@ -365,9 +365,9 @@ function increaseBlue(id: string) {
         const scoreRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
         scoreBlue++;
         scoreRef.innerHTML = `${scoreBlue}`;
-        cardRefOne.style.border = '5px solid var(--player-blue-color)';
+        cardRefOne.style.outline = '5px solid var(--player-blue-color)';
         style == styleTheme[1] || style == styleTheme[2] ? cardRefOne.style.borderRadius = '17px' : 'none';
-        cardRefTwo.style.border = '5px solid var(--player-blue-color)';
+        cardRefTwo.style.outline = '5px solid var(--player-blue-color)';
         style == styleTheme[1] || style == styleTheme[2] ? cardRefTwo.style.borderRadius = '17px' : 'none';
         checkScore();
     }
@@ -383,9 +383,9 @@ function increaseOrange(id: string) {
         const scoreRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
         scoreOrange++;
         scoreRef.innerHTML = `${scoreOrange}`;
-        cardRefOne.style.border = '5px solid var(--player-orange-color)';
+        cardRefOne.style.outline = '5px solid var(--player-orange-color)';
         style == styleTheme[1] || style == styleTheme[2] ? cardRefOne.style.borderRadius = '17px' : 'none';
-        cardRefTwo.style.border = '5px solid var(--player-orange-color)';
+        cardRefTwo.style.outline = '5px solid var(--player-orange-color)';
         style == styleTheme[1] || style == styleTheme[2] ? cardRefTwo.style.borderRadius = '17px' : 'none';
         checkScore();
     }
