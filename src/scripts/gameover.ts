@@ -3,9 +3,9 @@ import { styleTheme } from "./interfaces";
 import { endscreenTemplate, endscreenTextTemplate, endscreenTextDrawTemplate, gameOverTemplate, showScoreTemplate } from "./template";
 
 /**
- * checks if all cards have been revealed
+ * checks if all cards have been revealed and plays the function to render the game over screen & endscreen
  */
-export function checkScore() {
+export function checkScore(): void {
     if (scoreBlue + scoreOrange !== amount / 2) return;
     else if (scoreBlue == scoreOrange) draw();
     else if (scoreBlue > scoreOrange) {
@@ -19,9 +19,14 @@ export function checkScore() {
 }
 
 /**
- * gives an animation to the endscreen once it has been styled
+ * renders the game over screen & gives animation to game over screen & endscreen
+ * @param winner is the image of the winning player
+ * @param text is the name of the winning player
+ * @param winColor is the color of the winning player
+ * @param nameBlue if the first theme is selected, it gives the name of blue to the score board in the game over screen
+ * @param nameOrange if the first theme is selected, it gives the name of orange to the score board in the game over screen
  */
-function win(winner: string, text: string, winColor: string, nameBlue: string = '', nameOrange: string = '') {
+function win(winner: string, text: string, winColor: string, nameBlue: string = '', nameOrange: string = ''): void {
     const endscreenRef = getElement('endscreen');
     const gameOverRef = getElement('gameOver');
     gameOverRef.innerHTML = gameOverTemplate();
@@ -36,9 +41,12 @@ function win(winner: string, text: string, winColor: string, nameBlue: string = 
 }
 
 /**
- * styles the endscreen depending who won and which theme has been selected
+ * styles the endscreen depending who won & which theme has been selected
+ * @param winner is the image of the winning player
+ * @param text is the name of the winning player
+ * @param winColor is the color of the winning player
  */
-function endscreenStyle(winner: string, text: string, winColor: string) {
+function endscreenStyle(winner: string, text: string, winColor: string): void {
     const endscreenRef = getElement('endscreen');
     endscreenRef.style.backgroundColor = style.winnerBg;
     endscreenRef.innerHTML = endscreenTemplate(winner);
@@ -51,9 +59,11 @@ function endscreenStyle(winner: string, text: string, winColor: string) {
 }
 
 /**
- * fits the style of the game over screen depending on the selected style
+ * applies style to the game over screen, depending on the selected theme
+ * @param gameOverRef is the reference of the game over screen
+ * @param titleRef is the reference of the text in the game over screen
  */
-function styleGameOver(gameOverRef: HTMLElement, titleRef: HTMLElement) {
+function styleGameOver(gameOverRef: HTMLElement, titleRef: HTMLElement): void {
     if (style == styleTheme[3]) {
         gameOverRef.style.backgroundColor = style.backHoverColor;
         titleRef.style.color = style.bgColor;
@@ -70,9 +80,9 @@ function styleGameOver(gameOverRef: HTMLElement, titleRef: HTMLElement) {
 }
 
 /**
- * styles the endscreen, fitting to the fourth theme
+ * applies style to the endscreen if the fourth theme is selected
  */
-function endscreenStyleFood() {
+function endscreenStyleFood(): void {
     changeStyleExit('return', style.scoreFont, style.buttonBorderColor);
     const returnRef = getElement<HTMLStyleElement>('return');
     const returnTextRef = getElement<HTMLStyleElement>('returnText');
@@ -89,9 +99,9 @@ function endscreenStyleFood() {
 }
 
 /**
- * styles the endscreen for a draw
+ * applies style to the endscreen if no player has won
  */
-function draw() {
+function draw(): void {
     const endscreenRef = getElement('endscreen');
     endscreenRef.innerHTML = endscreenTemplate(style.winnerDraw);
     endscreenRef.style.backgroundColor = style.winnerBg;
@@ -115,7 +125,7 @@ function getElement<T extends HTMLElement = HTMLElement>(id: string): T {
 /**
  * gives the return button an event listener to send the player back to the settings
  */
-function addReturnListener() {
+function addReturnListener(): void {
     getElement<HTMLButtonElement>('return')
         .addEventListener("click", () => { window.location.href = "./settings.html" });
 }

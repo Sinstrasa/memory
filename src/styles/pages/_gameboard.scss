@@ -34,6 +34,12 @@ p {
             color: colors.$player-blue-color;
             font-weight: 700;
         }
+
+        &--number {
+            width: 25px;
+            color: colors.$player-blue-color;
+            font-weight: 700;
+        }
     }
 
     &__orange {
@@ -41,6 +47,12 @@ p {
         gap: 4px;
 
         &--text {
+            color: colors.$player-orange-color;
+            font-weight: 700;
+        }
+
+        &--number {
+            width: 25px;
             color: colors.$player-orange-color;
             font-weight: 700;
         }

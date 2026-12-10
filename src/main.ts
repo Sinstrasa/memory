@@ -3,21 +3,24 @@ import './main.scss';
 initialise();
 
 /**
- * loads the relevant functions
+ * loads the function to clear the local storage & adds link to button
  */
-function initialise() {
+function initialise(): void {
     clearLocalStorage();
     toSettings();
 }
 
-function clearLocalStorage() {
+/**
+ * empties the local storage
+ */
+function clearLocalStorage(): void {
     localStorage.clear();
 }
 
 /**
  * Sends the user to the settings
  */
-function toSettings() {
+function toSettings(): void {
     let playRef = document.getElementById('playButton') as HTMLElement;
     playRef.addEventListener("click", () => { window.location.href = "./settings.html"; });
 }

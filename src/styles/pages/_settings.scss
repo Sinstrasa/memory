@@ -115,6 +115,20 @@ footer {
     background-color: colors.$setting-color-button;
 }
 
+.footer {
+    &__theme {
+        width: 162px;
+    }
+
+    &__player {
+        width: 125px;
+    }
+
+    &__board {
+        width: 141px;
+    }
+}
+
 .start_game {
     gap: 8px;
     padding: 15px 20px;

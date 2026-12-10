@@ -1,75 +1,106 @@
 import '../styles/abstract/_colors.scss';
 
+/**
+ * Option stores the type, stable key, name and index of a setting option
+ */
 interface Option {
     category: string;
+    key: string;
     name: string;
     index: number;
 }
 
+/**
+ * Preview stores the image of the style for the themes
+ */
 interface Preview {
     preview: string;
 }
 
+/**
+ * SetTheme combines Option & Preview in one for the theme options
+ */
 interface SetTheme extends Option, Preview {}
 
+/**
+ * settingTheme is an array of SetTheme objects and sets values for the selectable options
+ */
 export let settingsTheme: SetTheme[] = [
     {
         category: 'gameThemes',
+        key: 'code-vibe',
         name: 'Code vibe theme',
         index: 1,
         preview: './assets/themes/code_vibe_theme/code_vibe_preview.png'
     },
     {
         category: 'gameThemes',
+        key: 'gaming',
         name: 'Gaming theme',
         index: 2,
         preview: './assets/themes/game_theme/gaming_preview.png'
     },
     {
         category: 'gameThemes',
+        key: 'da-projects',
         name: 'DA Projects theme',
         index: 3,
         preview: './assets/themes/da_project_theme/da_project_preview.png'
     },
     {
         category: 'gameThemes',
+        key: 'foods',
         name: 'Foods theme',
         index: 4,
         preview: './assets/themes/food_theme/food_preview.png'
     },
 ];
 
+/**
+ * settingsPlayer is an array of Option objects and sets values for the selectable options
+ */
 export let settingsPlayer: Option[] = [
     {
         category: 'playerColor',
+        key: 'blue',
         name: 'Blue',
         index: 1,
     },
     {
         category: 'playerColor',
+        key: 'orange',
         name: 'Orange',
         index: 2,
     },
 ];
 
+/**
+ * settingsBoard is an array of Option objects and sets values for tht selectable options
+ */
 export let settingsBoard: Option[] = [
     {
         category: 'boardSize',
+        key: 'sixteen-cards',
         name: '16 cards',
         index: 1,
     },
     {
         category: 'boardSize',
+        key: 'twenty-four-cards',
         name: '24 cards',
         index: 2,
     },
     {
         category: 'boardSize',
+        key: 'thirty-six-cards',
         name: '36 cards',
         index: 3,
     },
 ];
 
+/**
+ * Board stores the settings for styling the board
+ */
 interface Board {
     width: string;
     height: string;
@@ -77,6 +108,9 @@ interface Board {
     amount: number;
 }
 
+/**
+ * styleBoard is an array of Board objects and sets values to apply the style of the board
+ */
 export let styleBoard: Board[] = [
     {
         width: '540px',
@@ -98,6 +132,9 @@ export let styleBoard: Board[] = [
     }
 ]
 
+/**
+ * Cards stores informations about the style and faces for the cards
+ */
 export interface Cards {
     cardCover: string;
     cardBg: string;
@@ -107,6 +144,9 @@ export interface Cards {
     height: string;
 }
 
+/**
+ * Dialog stores informations about the style of the dialog and its buttons
+ */
 export interface Dialog {
     dialogRadius: string;
     dialogText: string;
@@ -125,6 +165,9 @@ export interface Dialog {
     exitHoverColor: string;
 }
 
+/**
+ * Theme is a combination of Cards & Dialog & stores informations about the general style of the board
+ */
 export interface Theme extends Cards, Dialog {
     playerBlue: string;
     playerOrange: string;
@@ -147,6 +190,9 @@ export interface Theme extends Cards, Dialog {
     winnerTitle: string;
 }
 
+/**
+ * styleTheme is an array of Theme objects and sets values to apply style, depending on the selected theme
+ */
 export let styleTheme: Theme[] = [
     {
         width: '120px',
