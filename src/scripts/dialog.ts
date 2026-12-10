@@ -11,7 +11,7 @@ export function dialogEventListener(): void {
 }
 
 /**
- * opens the dialog
+ * to exit the game, opens the dialog and offers the player to keep playing or end the game
  */
 export function openDialog(): void {
     let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
@@ -19,7 +19,7 @@ export function openDialog(): void {
 }
 
 /**
- * closes the dialog
+ * closes the dialog to let the player keep playing or to send the player back to the settings page
  */
 export function closeDialog(): void {
     let dialogRef = document.getElementById('dialog') as HTMLDialogElement;
@@ -27,7 +27,7 @@ export function closeDialog(): void {
 }
 
 /**
- * prevents event bubbling
+ * prevents event bubbling and lets the dialog close if clicked away from it
  */
 export function stopPropagation(event: MouseEvent): void {
     event.stopPropagation();
