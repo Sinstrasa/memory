@@ -6,7 +6,12 @@ initialise();
  * loads the relevant functions
  */
 function initialise() {
+    clearLocalStorage();
     toSettings();
+}
+
+function clearLocalStorage() {
+    localStorage.clear();
 }
 
 /**

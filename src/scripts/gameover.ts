@@ -60,9 +60,9 @@ function styleGameOver(gameOverRef: HTMLElement, titleRef: HTMLElement) {
         changeStyleScore(style.scoreFont, 'scoreBoardGameOver');
         return;
     }
-    if (style != styleTheme[0]) {
+    if (style == styleTheme[0]) {
         const confettiRef = document.getElementById('confetti') as HTMLStyleElement;
-        confettiRef.style.display = 'none';
+        confettiRef.style.display = 'block';
     }
     gameOverRef.style.backgroundColor = style.winnerBg;
     titleRef.style.color = style.winnerTitle;

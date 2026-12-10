@@ -1,6 +1,6 @@
 import '../main.scss';
 
-export let chosenTheme: number = 1;
+export let chosenTheme: number | null = null;
 export let chosenPlayer: number | null = null;
 export let chosenBoard: number | null = null;
 
@@ -21,6 +21,8 @@ export function setChosenBoard(index: number) {
 
 /**
  * saves the options in the local storage to use later on
+ * @param variable checks which option is meant
+ * @param index is the number to given to the option
  */
 export function saveToLocalStorage(variable: number, index: number) {
     switch (variable) {

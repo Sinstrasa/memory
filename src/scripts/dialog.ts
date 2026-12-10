@@ -44,6 +44,8 @@ export function closeAnimation() {
 
 /**
  * changes the style of the dialog depending on the theme
+ * @param font is the font family of the text
+ * @param weight is the font weight of the text
  */
 export function changeStyleDialog(font: string = style.fontFamily, weight: string = '700') {
     let dialogRef = document.querySelector<HTMLStyleElement>("dialog");
@@ -60,6 +62,7 @@ export function changeStyleDialog(font: string = style.fontFamily, weight: strin
 
 /**
  * changes the style of the back button
+ * @param font is the font family of the text
  */
 export function changeStyleBack(font: string = style.fontFamily) {
     let backRef = document.getElementById('backButton') as HTMLElement | HTMLStyleElement;
@@ -95,6 +98,7 @@ export function changeStyleBackListener() {
 
 /**
  * changes the style of the quit button
+ * @param font is the font family of the text
  */
 export function changeStyleQuit(font: string = style.fontFamily) {
     let exitRef = document.getElementById('quitButton') as HTMLElement | HTMLStyleElement;

@@ -16,6 +16,7 @@ let cardTwo: string | null;
 export let scoreBlue: number = 0;
 export let scoreOrange: number = 0;
 let currentPlayer: number;
+let isLocked: boolean = false;
 
 initialise();
 
@@ -24,7 +25,7 @@ initialise();
  */
 function initialise() {
     loadFromLocalStorage();
-    style = styleTheme[chosenTheme - 1];
+    if (chosenTheme) style = styleTheme[chosenTheme - 1];
     if (chosenBoard) amount = styleBoard[chosenBoard - 1].amount;
     if (chosenPlayer) currentPlayer = chosenPlayer;
     resetPictures();
@@ -43,7 +44,7 @@ function resetPictures() {
 }
 
 /**
- * 
+ * adds all cards into the board and gives them a style
  */
 function initialiseBoard() {
     if (chosenBoard) {
@@ -141,6 +142,9 @@ function changeThemeFo() {
 
 /**
  * changes the style of the header
+ * @param player is the source for the image in the header
+ * @param nameBlue is the name shown in the scoreboard in the header
+ * @param nameOrange is the name shown in the scoreboard in the header
  */
 function changeHeader(player: string = '/assets/themes/all_themes/player_white.svg', nameBlue: string = '', nameOrange: string = '') {
     let headerRef = document.getElementById('header') as HTMLElement | HTMLStyleElement;
@@ -167,6 +171,8 @@ function changeStyleBoard() {
 
 /**
  * changes the style of the scoreboard in the header
+ * @param font is the font for the fitting theme
+ * @param id is the id for the score board either in the header or game over screen
  */
 export function changeStyleScore(font: string = style.fontFamily, id: string = 'scoreBoard') {
     let scoreRef = document.getElementById(id) as HTMLStyleElement;
@@ -195,6 +201,9 @@ function changeStylePlayer() {
 
 /**
  * changes the style of the exit button
+ * @param id is the id for the button to open the dialog or move back to settings in the game over screen
+ * @param font is the font family for the text in the button
+ * @param color is the color for the text in the button
  */
 export function changeStyleExit(id: string = 'exitButton', font: string = style.fontFamily, color: string = style.textColor) {
     let exitRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
@@ -210,6 +219,7 @@ export function changeStyleExit(id: string = 'exitButton', font: string = style.
 }
 /**
  * changes the style of the exit button if the user hovers over it
+ * @param id is the id for the exit button to give it event listener
  */
 function changeStyleExitEventListener(id: string = 'exitButton') {
     let exitRef = document.getElementById(id) as HTMLElement | HTMLStyleElement;
@@ -246,6 +256,7 @@ function changeStyleExitHoverEventListener(id: string = 'exitButton') {
 
 /**
  * changes the style of the cards
+ * @param amount is the size of the chosen option
  */
 function changeStyleCard(amount: number) {
     for (let subindex = 1; subindex <= amount; subindex++) {
@@ -260,21 +271,26 @@ function changeStyleCard(amount: number) {
 
 /**
  * adds event listener to each card to show the picture if clicked
+ * @param id is the id of the card
  */
 function cardEventListener(id: string) {
     const cardRef = document.getElementById(id) as HTMLElement;
     if (cardRef) {
         cardRef.addEventListener("click", event => {
-            const card = (event.target as HTMLElement).closest(".card") as HTMLButtonElement;
-            if (card) card.classList.toggle('is_flipped');
+            if (isLocked) return;
+            const card = (event.target as HTMLElement).closest(".card") as HTMLButtonElement | null;
+            if (!card || card.classList.contains('is_flipped')) return;
+            card.classList.add('is_flipped');
             const pictureId = card.querySelector('img[id^="pictureNr"]')?.id;
             if (pictureId) setValueCards(pictureId, id);
-        }, { once: true });
+        });
     }
 }
 
 /**
  * stores the first and second flipped card
+ * @param id is the id of the picture for the card
+ * @param card is the id of the card
  */
 function setValueCards(id: string, card: string) {
     if (pictureOne != null) {
@@ -289,13 +305,17 @@ function setValueCards(id: string, card: string) {
 
 /**
  * checks if the value of both stored cards is identical
+ * @param id is the id of the score for the current player
  */
 function checkChosenCards(id: string) {
     if (pictureOne != pictureTwo) {
+        isLocked = true;
         changePlayer();
         turnCard();
-    } else increaseScore(id);
-    resetChosenCards();
+    } else {
+        increaseScore(id);
+        resetChosenCards();
+    }
 }
 
 /**
@@ -338,17 +358,22 @@ function turnCard() {
     if (cardOne && cardTwo) {
         const cardRefOne = document.getElementById(cardOne) as HTMLElement;
         const cardRefTwo = document.getElementById(cardTwo) as HTMLElement;
-        cardRefTwo.addEventListener("transitionend", () => {
-            cardRefOne.classList.toggle('is_flipped');
-            cardRefTwo.classList.toggle('is_flipped');
+        const cardInnerTwo = cardRefTwo.querySelector<HTMLElement>('.card__inner');
+        if (!cardInnerTwo) return;
+        cardInnerTwo.addEventListener("transitionend", () => {
+            cardInnerTwo.addEventListener("transitionend", () => {
+                resetChosenCards();
+                isLocked = false;
+            }, { once: true });
+            cardRefOne.classList.remove('is_flipped');
+            cardRefTwo.classList.remove('is_flipped');
         }, { once: true });
-        cardEventListener(cardOne);
-        cardEventListener(cardTwo);
     }
 }
 
 /**
  * raises the score of the current player
+ * @param id is the id of the score for the current player
  */
 function increaseScore(id: string) {
     if (currentPlayer == 1) increaseBlue(id);
@@ -357,6 +382,7 @@ function increaseScore(id: string) {
 
 /**
  * raises the score of the blue player
+ * @param id is the id of the score for the blue player
  */
 function increaseBlue(id: string) {
     if (cardOne && cardTwo) {
@@ -375,6 +401,7 @@ function increaseBlue(id: string) {
 
 /**
  * raises the score of the orange player
+ * @param id is the id of the score for the orange player
  */
 function increaseOrange(id: string) {
     if (cardOne && cardTwo) {

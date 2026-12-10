@@ -2,12 +2,12 @@ import '../main.scss';
 import '../styles/pages/_settings.scss';
 import { optionTemplate, selectedOptionTemplate } from './template';
 import { settingsTheme, settingsPlayer, settingsBoard } from './interfaces';
-import { chosenTheme, saveToLocalStorage } from '../scripts/variables';
+import { chosenTheme, chosenPlayer, chosenBoard, saveToLocalStorage, loadFromLocalStorage } from '../scripts/variables';
 
-let akkumulator: number = chosenTheme;
-let booleanTheme : boolean | null = null;
-let booleanPlayer : boolean | null = null;
-let booleanBoard : boolean | null = null;
+let akkumulator: number = 1;
+let booleanTheme: boolean | null = null;
+let booleanPlayer: boolean | null = null;
+let booleanBoard: boolean | null = null;
 
 initialise();
 
@@ -19,7 +19,8 @@ function initialise() {
     selectTheme();
     selectPlayer();
     selectBoard();
-    selectGameTheme(settingsTheme[0].index);
+    if (localStorage.getItem('chosenTheme') && localStorage.getItem('chosenPlayer') && localStorage.getItem('chosenBoard')) loadOptions();
+    else selectGameTheme(settingsTheme[akkumulator - 1].index);
     toGameboard();
 }
 
@@ -59,6 +60,13 @@ function loadBoardTemplate() {
     }
 }
 
+function loadOptions() {
+    loadFromLocalStorage();
+    if (chosenBoard) selectBoardSize(chosenBoard);
+    if (chosenPlayer) selectPlayerColor(chosenPlayer);
+    if (chosenTheme) selectGameTheme(settingsTheme[chosenTheme - 1].index);
+}
+
 /**
  * adds event listener for the input
  */
@@ -87,6 +95,7 @@ function selectBoard() {
 
 /**
  * changes the option and reloads the template to add the selecting arrow
+ * @param option is the number given to the option
  */
 function selectBoardSize(option: number) {
     saveToLocalStorage(3, option);
@@ -100,6 +109,7 @@ function selectBoardSize(option: number) {
 
 /**
  * changes the text in the footer
+ * @param option is used to give the fitting name for the footer
  */
 function changeHtmlBoard(option: number) {
     const optionRef = document.getElementById('selectedBoard');
@@ -108,6 +118,7 @@ function changeHtmlBoard(option: number) {
 
 /**
  * changes the option and reloads the template to add the selecting arrow
+ * @param option is the number given to the option
  */
 function selectPlayerColor(option: number) {
     saveToLocalStorage(2, option);
@@ -121,6 +132,7 @@ function selectPlayerColor(option: number) {
 
 /**
  * changes the text in the footer
+ * @param option is used to give the fitting name for the footer
  */
 function changeHtmlPlayer(option: number) {
     const optionRef = document.getElementById('selectedPlayer');
@@ -129,6 +141,7 @@ function changeHtmlPlayer(option: number) {
 
 /**
  * changes the option and reloads the template to add the selecting arrow
+ * @param option is the number given to the option
  */
 function selectGameTheme(option: number) {
     saveToLocalStorage(1, option);
@@ -143,6 +156,7 @@ function selectGameTheme(option: number) {
 
 /**
  * shows a preview of the theme if the player hovers over the option
+ * @param option is used to show the fitting preview
  */
 function previewGameTheme(option: number) {
     selectTheme();
@@ -152,6 +166,7 @@ function previewGameTheme(option: number) {
 
 /**
  * changes the text in the footer and the image for the preview
+ * @param option is used to give the fitting name and the fitting preview for the footer
  */
 function changeHtmlTheme(option: number) {
     const previewRef = document.getElementById('preview') as HTMLImageElement;
@@ -162,6 +177,9 @@ function changeHtmlTheme(option: number) {
 
 /**
  * adds an arrow to the selected option
+ * @param id is the id for the type of setting
+ * @param index is the number of the option
+ * @param input is the id for the radio button to check
  */
 function checkSelectedOption(id: string, index: number, input: string) {
     let optionRef = document.getElementById(id + index.toString()) as HTMLElement;
